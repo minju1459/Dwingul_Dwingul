@@ -1,0 +1,55 @@
+{
+  "name": "snowball-village",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "눈덩이 마을 — 말없이 같이 머무는 겨울 마을 (실시간 멀티 웹 3D)",
+  "scripts": {
+    "start": "npx -y pnpm@10.28.0 install && npx -y pnpm@10.28.0 dev --open",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && wrangler deploy",
+    "typecheck": "tsc -b",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "lucide-react": "^1.89.0",
+    "partyserver": "0.5.10",
+    "partysocket": "1.3.0",
+    "postprocessing": "6.39.6",
+    "pretendard": "^1.3.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@cloudflare/vite-plugin": "1.72.1",
+    "@cloudflare/workers-types": "5.20261207.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.172.1"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
+  }
+}

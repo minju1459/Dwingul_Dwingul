@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "snowball-village",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // 화면(정적 파일)은 Workers Static Assets로, 없는 경로는 index.html로 보낸다.
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/parties/*", "/api/*"]
+  },
+  // 마을 하나 = Durable Object 하나. 같은 마을 사람들은 같은 객체에 붙는다.
+  "durable_objects": {
+    "bindings": [{ "name": "Village", "class_name": "Village" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Village"] }],
+  "observability": { "enabled": true }
+}
