@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+/*
+ * 디자인 규칙 — "스티커" 게임 UI
+ * - 그라데이션·블러·유리 질감 금지. 납작한 단색 + 진한 잉크 테두리 + 번지지 않는 그림자.
+ * - 색은 잉크/눈/버터/딸기/민트/하늘 6가지만.
+ * - 제목·버튼은 카페24 써라운드(둥글고 귀여움), 나머지는 Pretendard.
+ * - 누르면 그림자 위로 꾹 내려앉는다.
+ */
+@font-face {
+  font-family: "Cafe24Ssurround";
+  src: url("/fonts/Cafe24Ssurround.woff") format("woff");
+  font-display: swap;
+}
+
+@theme {
+  --color-ink: #1d1b33;
+  --color-ink-2: #2c2950;
+  --color-snow: #fffaf0;
+  --color-snow-2: #f1eadb;
+  --color-butter: #ffd23f;
+  --color-berry: #ff6f91;
+  --color-mint: #7ee0c0;
+  --color-sky: #8ec5ff;
+  --color-lilac: #b9a7ff;
+  --color-night: #24215a;
+  --font-display: "Cafe24Ssurround", "Pretendard Variable", system-ui, sans-serif;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 스티커 판 */
+.stk {
+  background: var(--color-snow);
+  border: 2.5px solid var(--color-ink);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 var(--color-ink);
+}
+
+/* 버튼 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 22px;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-snow);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 18px;
+  box-shadow: 0 4px 0 var(--color-ink);
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--color-ink);
+}
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-ink);
+}
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.btn-butter {
+  background: var(--color-butter);
+}
+.btn-berry {
+  background: var(--color-berry);
+  color: #fff;
+}
+.btn-mint {
+  background: var(--color-mint);
+}
+.btn-sky {
+  background: var(--color-sky);
+}
+.btn-sm {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 15px;
+  box-shadow: 0 3px 0 var(--color-ink);
+}
+
+/* 동그란 아이콘 버튼 */
+.ibtn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-snow);
+  color: var(--color-ink);
+  box-shadow: 0 3px 0 var(--color-ink);
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+}
+.ibtn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--color-ink);
+}
+.ibtn-lg {
+  width: 58px;
+  height: 58px;
+  box-shadow: 0 4px 0 var(--color-ink);
+}
+
+.btn:focus-visible,
+.ibtn:focus-visible,
+.tag:focus-visible {
+  outline: 3px solid var(--color-butter);
+  outline-offset: 3px;
+}
+
+/* 작은 꼬리표 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-snow);
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 var(--color-ink);
+}
+
+/* 키캡 */
+.kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 2px 0 var(--color-ink);
+}
+
+/* 입력칸 */
+.field {
+  height: 52px;
+  min-width: 0;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 16px;
+  background: #fff;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+  outline: none;
+  transition: box-shadow 0.1s;
+}
+.field:focus {
+  box-shadow: 0 0 0 4px var(--color-butter);
+}
+
+/* 머리 위 이름표와 말풍선 */
+.nametag {
+  padding: 3px 10px 2px;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-snow);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.nametag-me {
+  background: var(--color-butter);
+}
+.bubble {
+  position: relative;
+  padding: 7px 13px 6px;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 var(--color-ink);
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 11px;
+  height: 11px;
+  background: #fff;
+  border-right: 2.5px solid var(--color-ink);
+  border-bottom: 2.5px solid var(--color-ink);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* 알림 */
+.toast {
+  padding: 9px 16px 8px;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-snow);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 3px 0 var(--color-ink);
+}
+
+/* 눈송이 점 무늬 배경 (단색 + 점) */
+.dots-bg {
+  background-color: var(--color-night);
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 22%) 1.6px, transparent 2px),
+    radial-gradient(circle, rgb(255 255 255 / 12%) 1.2px, transparent 1.6px);
+  background-size:
+    46px 46px,
+    46px 46px;
+  background-position:
+    0 0,
+    23px 23px;
+  animation: drift 18s linear infinite;
+}
+@keyframes drift {
+  to {
+    background-position:
+      0 460px,
+      23px 483px;
+  }
+}
+
+/* 움직임 */
+.pop-in {
+  animation: pop 0.32s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+.fade-up {
+  animation: fadeUp 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+@keyframes fadeUp {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+.wiggle {
+  animation: wiggle 2.4s ease-in-out infinite;
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+.bob {
+  animation: bob 1.6s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.splat {
+  background:
+    radial-gradient(circle at 30% 40%, #fff 0 16%, transparent 16.5%),
+    radial-gradient(circle at 68% 58%, #fff 0 12%, transparent 12.5%),
+    radial-gradient(circle at 45% 70%, #fff 0 7%, transparent 7.5%),
+    radial-gradient(circle at 75% 30%, #fff 0 5%, transparent 5.5%);
+  animation: splat 1.2s ease-out forwards;
+}
+@keyframes splat {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
