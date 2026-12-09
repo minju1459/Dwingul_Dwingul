@@ -12,6 +12,8 @@
 ![Cloudflare](https://img.shields.io/badge/Durable_Objects-ff6f91?style=for-the-badge&logo=cloudflare&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7ee0c0?style=for-the-badge&logo=typescript&logoColor=1d1b33)
 
+### [▶ 지금 놀러 가기](https://snowball-village.minju1459.workers.dev)
+
 <img src="docs/title.webp" alt="타이틀 화면" width="820" />
 
 </div>

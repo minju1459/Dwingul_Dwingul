@@ -78,6 +78,7 @@
 <a href="projects/09-snowball-village/"><img src="docs/screens/09.webp" width="200" alt="눈덩이 마을" /></a>
 <h3>09 · 눈덩이 마을</h3>
 친구들이랑 실시간으로<br/>눈사람 쌓고 모닥불 앞에서<br/>불멍하는 겨울 섬.
+<br/><a href="https://snowball-village.minju1459.workers.dev">▶ 놀러 가기</a>
 <br/><br/><code>WEB</code> <code>Three.js</code> <code>멀티플레이</code>
 </td>
 </tr>
@@ -97,7 +98,7 @@
 | 06 | [생일 축하해](projects/06-birthday-cake/) | 웹 | Next.js · 마이크 입력 · Web Audio |
 | 07 | [한로로 Universe](projects/07-hanroro/) | 웹 | Next.js · framer-motion |
 | 08 | [WAKPPU](projects/08-wakppu/) | 웹 | Next.js · Canvas 2D · Web Audio |
-| 09 | [눈덩이 마을](projects/09-snowball-village/) | 웹 | React · Three.js · Cloudflare Durable Objects |
+| 09 | [눈덩이 마을](projects/09-snowball-village/) · [▶ 플레이](https://snowball-village.minju1459.workers.dev) | 웹 | React · Three.js · Cloudflare Durable Objects |
 
 <br />
 
