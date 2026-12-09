@@ -21,5 +21,6 @@ AI를 활용해서 작은 프로젝트들을 기획하고, 디자인하고, 개�
 | 04 | [desktop-cat](projects/04-desktop-cat/) | **DESKTOP APP (macOS)** | Electron | "나고먐미인데" — macOS 데스크탑 위를 돌아다니는 작은 고양이 |
 | 05 | [hogam-detector](projects/05-hogam-detector/) | **WEB** | Next.js + TypeScript + OpenAI | "호감판독기" — 상대방의 행동을 적으면 AI가 호감인지 판별해주는 사이트 |
 | 06 | [birthday-cake](projects/06-birthday-cake/) | **WEB** | Next.js + TypeScript + Web Audio API | "생일축하해" - 박수를 치면 촛불이 하나씩 꺼지는 생일 축하용 웹사이트 
+| 09 | [snowball-village](projects/09-snowball-village/) | **WEB** | React + Three.js + Cloudflare Durable Objects | "눈덩이 마을" — 친구들과 실시간으로 눈사람 만들고 불멍하는 멀티플레이 겨울 마을 |
 
 ---
