@@ -1,22 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { WakppuVariant, CrackStage } from "@/lib/wakppu/types";
+import { clearField, drawCracks, makeCrackField, spawnCrack, updateCrackField } from "@/lib/wakppu/crackSystem";
 import {
-  makeCrackField,
-  spawnCrack,
-  drawCracks,
-  updateCrackField,
-  clearField,
-} from "@/lib/wakppu/crackSystem";
-import {
-  makeShardField,
-  spawnShards,
-  spawnDust,
-  drawShards,
-  updateShardField,
   clearShards,
+  drawShards,
+  makeShardField,
+  spawnDust,
+  spawnShards,
+  updateShardField,
 } from "@/lib/wakppu/shardSystem";
+import type { CrackStage, WakppuVariant } from "@/lib/wakppu/types";
 import { drawShell, drawSlime } from "@/lib/wakppu/wakppuRenderer";
 
 export type WakppuCanvasHandle = {
@@ -54,8 +48,11 @@ const BROKEN_BY_STAGE = [0, 0.14, 0.28, 0.46, 0.66, 0.82];
 
 export default function WakppuCanvas({ variant, onStageChange, onBreak, handleRef }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  // rAF 루프가 지금 고른 왁뿌를 읽는다.
   const variantRef = useRef(variant);
-  variantRef.current = variant;
+  useEffect(() => {
+    variantRef.current = variant;
+  }, [variant]);
 
   // 엔진 상태
   const stageRef = useRef<CrackStage>(0);
@@ -83,34 +80,34 @@ export default function WakppuCanvas({ variant, onStageChange, onBreak, handleRe
     let rafId = 0;
     let last = performance.now();
 
-    function resize() {
-      const parent = canvas!.parentElement;
+    const resize = () => {
+      const parent = canvas.parentElement;
       if (!parent) return;
       const rect = parent.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas!.width = Math.floor(rect.width * dpr);
-      canvas!.height = Math.floor(rect.height * dpr);
-      canvas!.style.width = `${rect.width}px`;
-      canvas!.style.height = `${rect.height}px`;
-      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = Math.floor(rect.width * dpr);
+      canvas.height = Math.floor(rect.height * dpr);
+      canvas.style.width = `${rect.width}px`;
+      canvas.style.height = `${rect.height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       centerRef.current = { x: rect.width / 2, y: rect.height / 2 };
       radiusRef.current = Math.min(rect.width, rect.height) * 0.32;
-    }
+    };
 
     resize();
     const ro = new ResizeObserver(resize);
     if (canvas.parentElement) ro.observe(canvas.parentElement);
 
-    function frame(now: number) {
+    const frame = (now: number) => {
       const dt = Math.min(now - last, 50);
       last = now;
-      const w = canvas!.clientWidth;
-      const h = canvas!.clientHeight;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
       const cx = centerRef.current.x;
       const cy = centerRef.current.y;
       const R = radiusRef.current;
 
-      ctx!.clearRect(0, 0, w, h);
+      ctx.clearRect(0, 0, w, h);
 
       // 공통: slimePhase 와 파편/먼지 업데이트
       slimePhaseRef.current += dt * 0.0025;
@@ -162,10 +159,7 @@ export default function WakppuCanvas({ variant, onStageChange, onBreak, handleRe
 
         const baseExp = EXP_BY_STAGE[Math.min(5, stageRef.current)];
         const liveExp = pressActive
-          ? baseExp +
-            (EXP_BY_STAGE[Math.min(5, stageRef.current + 1)] - baseExp) *
-              maxProgress *
-              0.7
+          ? baseExp + (EXP_BY_STAGE[Math.min(5, stageRef.current + 1)] - baseExp) * maxProgress * 0.7
           : baseExp;
         slimeExposureRef.current += (liveExp - slimeExposureRef.current) * 0.18;
 
@@ -178,29 +172,27 @@ export default function WakppuCanvas({ variant, onStageChange, onBreak, handleRe
 
         const baseBroken = BROKEN_BY_STAGE[Math.min(5, stageRef.current)];
         const nextBroken = BROKEN_BY_STAGE[Math.min(5, stageRef.current + 1)];
-        const liveBroken = pressActive
-          ? baseBroken + (nextBroken - baseBroken) * maxProgress
-          : baseBroken;
+        const liveBroken = pressActive ? baseBroken + (nextBroken - baseBroken) * maxProgress : baseBroken;
         brokenRef.current += (liveBroken - brokenRef.current) * 0.18;
       }
 
       // ── 그리기 ─────────────────────────────────────────────────────────
       // 1. 그림자
-      ctx!.save();
-      ctx!.translate(cx, cy + R * 0.78);
-      ctx!.fillStyle = "rgba(0,0,0,0.55)";
-      ctx!.filter = "blur(18px)";
-      ctx!.beginPath();
-      ctx!.ellipse(0, 0, R * 0.85, R * 0.12, 0, 0, Math.PI * 2);
-      ctx!.fill();
-      ctx!.filter = "none";
-      ctx!.restore();
+      ctx.save();
+      ctx.translate(cx, cy + R * 0.78);
+      ctx.fillStyle = "rgba(0,0,0,0.55)";
+      ctx.filter = "blur(18px)";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, R * 0.85, R * 0.12, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.filter = "none";
+      ctx.restore();
 
       // 2. 슬라임 (겉면 뒤)
-      ctx!.save();
-      ctx!.translate(cx, cy);
+      ctx.save();
+      ctx.translate(cx, cy);
       drawSlime(
-        ctx!,
+        ctx,
         variantRef.current.shell,
         R,
         slimeExposureRef.current,
@@ -211,34 +203,28 @@ export default function WakppuCanvas({ variant, onStageChange, onBreak, handleRe
         },
         dragRef.current,
       );
-      ctx!.restore();
+      ctx.restore();
 
       // 3. 겉면
-      ctx!.save();
-      ctx!.translate(cx, cy);
-      drawShell(
-        ctx!,
-        variantRef.current.shell,
-        R,
-        brokenRef.current,
-        {
-          squashX: squashRef.current.x,
-          squashY: squashRef.current.y,
-          slimePhase: slimePhaseRef.current,
-        },
-      );
-      ctx!.restore();
+      ctx.save();
+      ctx.translate(cx, cy);
+      drawShell(ctx, variantRef.current.shell, R, brokenRef.current, {
+        squashX: squashRef.current.x,
+        squashY: squashRef.current.y,
+        slimePhase: slimePhaseRef.current,
+      });
+      ctx.restore();
 
       // 4. 균열 (겉면 위, 안 색 + 겉 색이 어우러진 갭)
       const innerColor = getInnerColor(variantRef.current);
       const outerColor = getOuterColor(variantRef.current);
-      drawCracks(ctx!, crackRef.current, cx, cy, innerColor, outerColor);
+      drawCracks(ctx, crackRef.current, cx, cy, innerColor, outerColor);
 
       // 5. 파편/먼지
-      drawShards(ctx!, shardRef.current, cx, cy);
+      drawShards(ctx, shardRef.current, cx, cy);
 
       rafId = requestAnimationFrame(frame);
-    }
+    };
     rafId = requestAnimationFrame(frame);
 
     return () => {
@@ -306,13 +292,7 @@ export default function WakppuCanvas({ variant, onStageChange, onBreak, handleRe
               R,
               innerR,
             );
-            spawnCrack(
-              crackRef.current,
-              origin,
-              Math.max(1, stageRef.current),
-              R,
-              innerR,
-            );
+            spawnCrack(crackRef.current, origin, Math.max(1, stageRef.current), R, innerR);
           }
 
           if (p.progress >= 1 && stageRef.current < 5) {
@@ -372,13 +352,7 @@ export default function WakppuCanvas({ variant, onStageChange, onBreak, handleRe
     };
   }, [handleRef, onBreak, onStageChange]);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 pointer-events-none"
-      aria-hidden
-    />
-  );
+  return <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" aria-hidden />;
 }
 
 function getInnerColor(v: WakppuVariant): string {

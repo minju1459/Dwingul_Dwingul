@@ -10,7 +10,6 @@
       "!**/*.md",
       "!**/next-env.d.ts",
       "!**/__screenshots__",
-      "!projects/08-wakppu",
       "!projects/09-snowball-village"
     ]
   }

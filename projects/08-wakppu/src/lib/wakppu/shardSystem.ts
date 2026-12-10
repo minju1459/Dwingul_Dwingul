@@ -65,11 +65,7 @@ export function spawnShards(
   }
 }
 
-export function spawnDust(
-  field: ShardField,
-  origin: { x: number; y: number },
-  count: number,
-) {
+export function spawnDust(field: ShardField, origin: { x: number; y: number }, count: number) {
   for (let i = 0; i < count; i++) {
     const angle = Math.random() * Math.PI * 2;
     const speed = 0.3 + Math.random() * 1.8;
@@ -120,12 +116,7 @@ export function updateShardField(field: ShardField, dt: number) {
   }
 }
 
-export function drawShards(
-  ctx: CanvasRenderingContext2D,
-  field: ShardField,
-  cx: number,
-  cy: number,
-) {
+export function drawShards(ctx: CanvasRenderingContext2D, field: ShardField, cx: number, cy: number) {
   ctx.save();
   ctx.translate(cx, cy);
   for (const s of field.shards) {
@@ -139,7 +130,10 @@ export function drawShards(
     // 1) 본체 채움
     ctx.fillStyle = s.color;
     ctx.beginPath();
-    s.poly.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+    s.poly.forEach((p, i) => {
+      if (i) ctx.lineTo(p.x, p.y);
+      else ctx.moveTo(p.x, p.y);
+    });
     ctx.closePath();
     ctx.fill();
 
@@ -158,7 +152,10 @@ export function drawShards(
     ctx.strokeStyle = "rgba(0,0,0,0.32)";
     ctx.lineWidth = 1;
     ctx.beginPath();
-    s.poly.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+    s.poly.forEach((p, i) => {
+      if (i) ctx.lineTo(p.x, p.y);
+      else ctx.moveTo(p.x, p.y);
+    });
     ctx.closePath();
     ctx.stroke();
 

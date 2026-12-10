@@ -1,9 +1,9 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { makeCustomVariant } from "@/lib/wakppu/variants";
 import type { WakppuVariant } from "@/lib/wakppu/types";
+import { makeCustomVariant } from "@/lib/wakppu/variants";
 
 type Props = {
   visible: boolean;
@@ -12,12 +12,28 @@ type Props = {
 };
 
 const OUTER_PRESETS = [
-  "#ffffff", "#ff8fb3", "#ffd76b", "#a8e063", "#7dd3fc",
-  "#c4b5fd", "#3b2418", "#f9a8d4", "#fda4af", "#fde68a",
+  "#ffffff",
+  "#ff8fb3",
+  "#ffd76b",
+  "#a8e063",
+  "#7dd3fc",
+  "#c4b5fd",
+  "#3b2418",
+  "#f9a8d4",
+  "#fda4af",
+  "#fde68a",
 ];
 const INNER_PRESETS = [
-  "#ffffff", "#ffeaf5", "#fff4cc", "#d1fadf", "#cfe9ff",
-  "#e9defc", "#8be8c8", "#ffc4dd", "#ffd6e5", "#fff7c8",
+  "#ffffff",
+  "#ffeaf5",
+  "#fff4cc",
+  "#d1fadf",
+  "#cfe9ff",
+  "#e9defc",
+  "#8be8c8",
+  "#ffc4dd",
+  "#ffd6e5",
+  "#fff7c8",
 ];
 
 const TONES: Array<{ id: "light" | "medium" | "heavy"; label: string }> = [
@@ -60,10 +76,7 @@ export default function CustomMaker({ visible, onClose, onApply }: Props) {
           >
             <div className="flex items-center justify-between mb-5">
               <h2 className="text-[15px] font-semibold tracking-tight">내 왁뿌 만들기</h2>
-              <button
-                onClick={onClose}
-                className="text-[12px] text-white/45 hover:text-white/85"
-              >
+              <button type="button" onClick={onClose} className="text-[12px] text-white/45 hover:text-white/85">
                 닫기
               </button>
             </div>
@@ -87,20 +100,12 @@ export default function CustomMaker({ visible, onClose, onApply }: Props) {
 
             {/* 겉 색상 */}
             <Section title="겉 색깔">
-              <ColorRow
-                value={outerColor}
-                onChange={setOuterColor}
-                presets={OUTER_PRESETS}
-              />
+              <ColorRow value={outerColor} onChange={setOuterColor} presets={OUTER_PRESETS} />
             </Section>
 
             {/* 속 색상 */}
             <Section title="속 슬라임 색깔">
-              <ColorRow
-                value={innerColor}
-                onChange={setInnerColor}
-                presets={INNER_PRESETS}
-              />
+              <ColorRow value={innerColor} onChange={setInnerColor} presets={INNER_PRESETS} />
             </Section>
 
             {/* 음색 */}
@@ -115,6 +120,7 @@ export default function CustomMaker({ visible, onClose, onApply }: Props) {
             </Section>
 
             <button
+              type="button"
               onClick={handleApply}
               className="mt-2 w-full py-3.5 rounded-2xl bg-white text-black text-[14px] font-medium tracking-tight active:scale-[0.98] transition-transform"
             >
@@ -147,11 +153,10 @@ function ChipButton({
 }) {
   return (
     <button
+      type="button"
       onClick={onClick}
       className={`px-3.5 py-2 rounded-full text-[12.5px] transition ${
-        selected
-          ? "bg-white text-black"
-          : "bg-white/5 text-white/70 hover:bg-white/10 border border-white/10"
+        selected ? "bg-white text-black" : "bg-white/5 text-white/70 hover:bg-white/10 border border-white/10"
       }`}
     >
       {children}
@@ -159,19 +164,12 @@ function ChipButton({
   );
 }
 
-function ColorRow({
-  value,
-  onChange,
-  presets,
-}: {
-  value: string;
-  onChange: (c: string) => void;
-  presets: string[];
-}) {
+function ColorRow({ value, onChange, presets }: { value: string; onChange: (c: string) => void; presets: string[] }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       {presets.map((c) => (
         <button
+          type="button"
           key={c}
           onClick={() => onChange(c)}
           aria-label={c}
@@ -185,8 +183,7 @@ function ColorRow({
         <span
           className="absolute inset-0"
           style={{
-            background:
-              "conic-gradient(#ff5e7a, #ffd76b, #86efac, #7dd3fc, #c4b5fd, #ff5e7a)",
+            background: "conic-gradient(#ff5e7a, #ffd76b, #86efac, #7dd3fc, #c4b5fd, #ff5e7a)",
           }}
         />
         <input
@@ -217,14 +214,8 @@ function Preview({
           background: `radial-gradient(circle at 50% 50%, #000 0%, #000 28%, ${outerColor} 30%, ${outerColor} 100%)`,
         }}
       >
-        <span
-          className="absolute inset-[14%] rounded-full"
-          style={{ background: innerColor, opacity: 0.55 }}
-        />
-        <span
-          className="absolute inset-[36%] rounded-full"
-          style={{ background: "#000" }}
-        />
+        <span className="absolute inset-[14%] rounded-full" style={{ background: innerColor, opacity: 0.55 }} />
+        <span className="absolute inset-[36%] rounded-full" style={{ background: "#000" }} />
       </div>
     );
   }

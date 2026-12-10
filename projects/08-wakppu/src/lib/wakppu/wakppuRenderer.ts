@@ -5,7 +5,7 @@
  * 그리기 전에 ctx.save()/translate(cx, cy) 로 들어왔다 나가는 패턴.
  */
 
-import type { WakppuShell, DonutShell, SolidShell } from "./types";
+import type { DonutShell, SolidShell, WakppuShell } from "./types";
 import { withAlpha } from "./variants";
 
 export type RenderTransform = {
@@ -38,12 +38,7 @@ export function drawShell(
   ctx.restore();
 }
 
-function drawSolidShell(
-  ctx: CanvasRenderingContext2D,
-  shell: SolidShell,
-  R: number,
-  broken: number,
-) {
+function drawSolidShell(ctx: CanvasRenderingContext2D, shell: SolidShell, R: number, broken: number) {
   const alpha = 1 - broken * 0.95;
   if (alpha <= 0.02) return;
 
@@ -80,12 +75,7 @@ function drawSolidShell(
   ctx.globalAlpha = 1;
 }
 
-function drawDonutShell(
-  ctx: CanvasRenderingContext2D,
-  shell: DonutShell,
-  R: number,
-  broken: number,
-) {
+function drawDonutShell(ctx: CanvasRenderingContext2D, shell: DonutShell, R: number, broken: number) {
   const alpha = 1 - broken * 0.95;
   if (alpha <= 0.02) return;
   const inner = R * 0.2; // 도넛 가운데 구멍 — 더 작게 해서 부서지는 면적 ↑
@@ -101,7 +91,9 @@ function drawDonutShell(
 
   const g = ctx.createLinearGradient(-R, -R, R, R);
   const cs = shell.innerColors;
-  cs.forEach((c, i) => g.addColorStop(i / (cs.length - 1 || 1), c));
+  cs.forEach((c, i) => {
+    g.addColorStop(i / (cs.length - 1 || 1), c);
+  });
   ctx.globalAlpha = alpha;
   ctx.fillStyle = g;
   ctx.fillRect(-R, -R, R * 2, R * 2);
@@ -211,9 +203,7 @@ export function drawSlime(
   const segs = 64;
   for (let i = 0; i <= segs; i++) {
     const t = (i / segs) * Math.PI * 2;
-    const wobble =
-      Math.sin(t * 3 + transform.slimePhase) * 1.6 +
-      Math.sin(t * 5 + transform.slimePhase * 1.3) * 1.0;
+    const wobble = Math.sin(t * 3 + transform.slimePhase) * 1.6 + Math.sin(t * 5 + transform.slimePhase * 1.3) * 1.0;
     const rr = R * 0.92 + wobble;
     let x = Math.cos(t) * rr;
     let y = Math.sin(t) * rr;
@@ -294,7 +284,13 @@ function mix(a: string, b: string, t: number): string {
 
 function parseHex(hex: string) {
   const h = hex.replace("#", "");
-  const v = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const v =
+    h.length === 3
+      ? h
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : h;
   return {
     r: parseInt(v.slice(0, 2), 16),
     g: parseInt(v.slice(2, 4), 16),

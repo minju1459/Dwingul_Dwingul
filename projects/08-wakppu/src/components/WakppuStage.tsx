@@ -1,43 +1,25 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import WakppuCanvas, { type WakppuCanvasHandle } from "./WakppuCanvas";
-import VariantPicker from "./VariantPicker";
-import CustomMaker from "./CustomMaker";
-import RebuildButton from "./RebuildButton";
-import Stats from "./Stats";
-import { VARIANTS } from "@/lib/wakppu/variants";
-import type { WakppuVariant, CrackStage } from "@/lib/wakppu/types";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   ensureAudio,
   ensureAudioRunning,
   playJingle,
+  playMicroPop,
   playReassemble,
   startCrackle,
   stopCrackle,
-  playMicroPop,
 } from "@/lib/wakppu/sound";
+import { addBreak, getServerTotal, getTotal, subscribeTotal } from "@/lib/wakppu/stats";
+import type { CrackStage, WakppuVariant } from "@/lib/wakppu/types";
+import { VARIANTS } from "@/lib/wakppu/variants";
+import CustomMaker from "./CustomMaker";
+import RebuildButton from "./RebuildButton";
+import Stats from "./Stats";
+import VariantPicker from "./VariantPicker";
+import WakppuCanvas, { type WakppuCanvasHandle } from "./WakppuCanvas";
 
-const STORAGE_KEY = "wakppu:stats:v1";
 const STREAK_WINDOW_MS = 1400;
-
-type StoredStats = { total: number };
-
-function loadStats(): StoredStats {
-  if (typeof window === "undefined") return { total: 0 };
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : { total: 0 };
-  } catch {
-    return { total: 0 };
-  }
-}
-
-function saveStats(s: StoredStats) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
-  } catch {}
-}
 
 const RARE_GOLDEN: WakppuVariant = {
   id: "rare-golden",
@@ -50,7 +32,7 @@ const RARE_GOLDEN: WakppuVariant = {
 export default function WakppuStage() {
   const [variant, setVariant] = useState<WakppuVariant>(VARIANTS[0]);
   const [stage, setStage] = useState<CrackStage>(0);
-  const [total, setTotal] = useState(0);
+  const total = useSyncExternalStore(subscribeTotal, getTotal, getServerTotal);
   const [streak, setStreak] = useState(0);
   const [showCustom, setShowCustom] = useState(false);
   const [shake, setShake] = useState<"none" | "soft" | "strong">("none");
@@ -62,14 +44,13 @@ export default function WakppuStage() {
   const draggingPointersRef = useRef<Set<number>>(new Set());
   const pressRafRef = useRef(0);
   const lastTickRef = useRef(0);
+  // 누르는 동안 도는 rAF 루프가 지금 고른 왁뿌의 소리 톤을 읽는다.
   const variantRef = useRef(variant);
-  variantRef.current = variant;
-  const stageRef = useRef<CrackStage>(stage);
-  stageRef.current = stage;
+  useEffect(() => {
+    variantRef.current = variant;
+  }, [variant]);
 
   useEffect(() => {
-    const s = loadStats();
-    setTotal(s.total);
     // 페이지 진입 즉시 자산 체크 + sustained.mp3 디코드를 백그라운드로
     // 트리거. 첫 누름까지 디코드 끝나 있을 가능성을 높임.
     ensureAudio();
@@ -80,11 +61,7 @@ export default function WakppuStage() {
   }, []);
 
   const handleBreak = useCallback(() => {
-    setTotal((prev) => {
-      const next = prev + 1;
-      saveStats({ total: next });
-      return next;
-    });
+    addBreak();
     const now = performance.now();
     if (now - lastBreakAtRef.current < STREAK_WINDOW_MS) {
       setStreak((s) => s + 1);
@@ -188,29 +165,29 @@ export default function WakppuStage() {
     handle.setDrag(local.x, local.y);
   }, []);
 
-  const onPointerEnd = useCallback(
-    (e: React.PointerEvent) => {
-      const id = e.pointerId;
-      if (draggingPointersRef.current.has(id)) {
-        draggingPointersRef.current.delete(id);
-        if (draggingPointersRef.current.size === 0) {
-          handleRef.current?.releaseDrag();
-        }
+  const onPointerEnd = useCallback((e: React.PointerEvent) => {
+    const id = e.pointerId;
+    if (draggingPointersRef.current.has(id)) {
+      draggingPointersRef.current.delete(id);
+      if (draggingPointersRef.current.size === 0) {
+        handleRef.current?.releaseDrag();
       }
-      // 멀티 press 중 하나가 떨어진 거 — 그 한 개만 종료
-      handleRef.current?.pressStop(id);
-    },
-    [],
-  );
+    }
+    // 멀티 press 중 하나가 떨어진 거 — 그 한 개만 종료
+    handleRef.current?.pressStop(id);
+  }, []);
 
-  const onSelectVariant = useCallback((v: WakppuVariant) => {
-    setVariant(v);
-    setRareActive(false);
-    // variant 교체는 애니메이션 없이 즉시 깔끔하게 리셋
-    handleRef.current?.reset();
-    setTitleVisible(true);
-    stopPressLoop();
-  }, [stopPressLoop]);
+  const onSelectVariant = useCallback(
+    (v: WakppuVariant) => {
+      setVariant(v);
+      setRareActive(false);
+      // variant 교체는 애니메이션 없이 즉시 깔끔하게 리셋
+      handleRef.current?.reset();
+      setTitleVisible(true);
+      stopPressLoop();
+    },
+    [stopPressLoop],
+  );
 
   const onRebuild = useCallback(() => {
     handleRef.current?.rebuild();
@@ -235,14 +212,10 @@ export default function WakppuStage() {
     return () => stopPressLoop();
   }, [stopPressLoop]);
 
-  const shakeClass =
-    shake === "strong" ? "stage-shake-strong" : shake === "soft" ? "stage-shake" : "";
+  const shakeClass = shake === "strong" ? "stage-shake-strong" : shake === "soft" ? "stage-shake" : "";
 
   return (
-    <main
-      className="relative w-full overflow-hidden select-none"
-      style={{ height: "100dvh" }}
-    >
+    <main className="relative w-full overflow-hidden select-none" style={{ height: "100dvh" }}>
       <div className="stage-light" />
 
       <div className="absolute top-6 sm:top-10 left-1/2 -translate-x-1/2 z-10 text-center px-6 pointer-events-none">
@@ -271,35 +244,18 @@ export default function WakppuStage() {
         onPointerLeave={onPointerEnd}
         style={{ touchAction: "none", cursor: stage < 5 ? "pointer" : "grab" }}
       >
-        <WakppuCanvas
-          variant={variant}
-          onStageChange={handleStageChange}
-          onBreak={handleBreak}
-          handleRef={handleRef}
-        />
+        <WakppuCanvas variant={variant} onStageChange={handleStageChange} onBreak={handleBreak} handleRef={handleRef} />
       </div>
 
       <Stats total={total} streak={streak} />
 
-      <RebuildButton
-        visible={stage === 5}
-        onClick={onRebuild}
-        rare={rareActive}
-      />
+      <RebuildButton visible={stage === 5} onClick={onRebuild} rare={rareActive} />
 
       <div className="absolute left-1/2 -translate-x-1/2 bottom-7 sm:bottom-10 z-20 fade-up">
-        <VariantPicker
-          current={variant}
-          onSelect={onSelectVariant}
-          onOpenCustom={() => setShowCustom(true)}
-        />
+        <VariantPicker current={variant} onSelect={onSelectVariant} onOpenCustom={() => setShowCustom(true)} />
       </div>
 
-      <CustomMaker
-        visible={showCustom}
-        onClose={() => setShowCustom(false)}
-        onApply={onApplyCustom}
-      />
+      <CustomMaker visible={showCustom} onClose={() => setShowCustom(false)} onApply={onApplyCustom} />
     </main>
   );
 }

@@ -31,26 +31,13 @@ export function makeCrackField(): CrackField {
  * (cx, cy) 위치에서 새 균열들을 발생시켜 field 에 추가.
  * stage 가 높을수록 더 많고 더 길게.
  */
-export function spawnCrack(
-  field: CrackField,
-  origin: Vec2,
-  stage: number,
-  radius: number,
-  innerRadius = 0,
-) {
+export function spawnCrack(field: CrackField, origin: Vec2, stage: number, radius: number, innerRadius = 0) {
   const branches = 4 + stage * 2;
   const baseLen = 14 + stage * 10;
 
   for (let i = 0; i < branches; i++) {
     const angle = Math.random() * Math.PI * 2;
-    const main = growCrack(
-      origin,
-      angle,
-      baseLen + Math.random() * 26,
-      radius,
-      stage,
-      innerRadius,
-    );
+    const main = growCrack(origin, angle, baseLen + Math.random() * 26, radius, stage, innerRadius);
     if (main.points.length < 2) continue;
     field.lines.push(main);
 
@@ -60,7 +47,7 @@ export function spawnCrack(
       const idx = 1 + Math.floor(Math.random() * (main.points.length - 1));
       const base = main.points[idx];
       const subAngle = angle + (Math.random() < 0.5 ? -1 : 1) * (0.6 + Math.random() * 0.8);
-      const subLen = (baseLen * 0.4) + Math.random() * (baseLen * 0.5);
+      const subLen = baseLen * 0.4 + Math.random() * (baseLen * 0.5);
       const sub = growCrack(base, subAngle, subLen, radius, stage, innerRadius);
       if (sub.points.length >= 2) {
         sub.width = main.width * (0.5 + Math.random() * 0.25);
@@ -143,10 +130,7 @@ export function drawCracks(
   ctx.shadowBlur = 4;
   ctx.strokeStyle = withAlpha(blendShadow, 0.4);
   for (const l of field.lines) {
-    const cut = Math.min(
-      l.points.length,
-      Math.max(2, Math.floor(l.points.length * l.reveal)),
-    );
+    const cut = Math.min(l.points.length, Math.max(2, Math.floor(l.points.length * l.reveal)));
     ctx.lineWidth = l.width + 3;
     ctx.beginPath();
     for (let i = 0; i < cut; i++) {
@@ -161,10 +145,7 @@ export function drawCracks(
   // 2) 갭 면적 — segment 별로 색 분배 (안 색 40 / 겉 색 30 / mix 30).
   //    매 segment 마다 색이 바뀌어 자연스럽게 두 색이 어우러진 갭이 됨.
   for (const l of field.lines) {
-    const cut = Math.min(
-      l.points.length,
-      Math.max(2, Math.floor(l.points.length * l.reveal)),
-    );
+    const cut = Math.min(l.points.length, Math.max(2, Math.floor(l.points.length * l.reveal)));
     ctx.lineWidth = Math.max(1.8, l.width * 0.92);
     for (let i = 1; i < cut; i++) {
       const a = l.points[i - 1];
@@ -186,10 +167,7 @@ export function drawCracks(
   ctx.globalCompositeOperation = "lighter";
   ctx.strokeStyle = withAlpha(lightenColor(innerColor, 0.55), 0.65);
   for (const l of field.lines) {
-    const cut = Math.min(
-      l.points.length,
-      Math.max(2, Math.floor(l.points.length * l.reveal)),
-    );
+    const cut = Math.min(l.points.length, Math.max(2, Math.floor(l.points.length * l.reveal)));
     ctx.lineWidth = Math.max(0.5, l.width * 0.3);
     for (let i = 1; i < cut; i++) {
       const h = hash01(l.seed + 999, i);
@@ -232,7 +210,13 @@ function mixHex(a: string, b: string, t: number): string {
 
 function parseHex(hex: string) {
   const h = hex.replace("#", "");
-  const v = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const v =
+    h.length === 3
+      ? h
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : h;
   return {
     r: parseInt(v.slice(0, 2), 16),
     g: parseInt(v.slice(2, 4), 16),
@@ -242,7 +226,13 @@ function parseHex(hex: string) {
 
 function lightenColor(hex: string, amount: number): string {
   const h = hex.replace("#", "");
-  const v = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const v =
+    h.length === 3
+      ? h
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : h;
   const r = parseInt(v.slice(0, 2), 16);
   const g = parseInt(v.slice(2, 4), 16);
   const b = parseInt(v.slice(4, 6), 16);
@@ -253,7 +243,13 @@ function lightenColor(hex: string, amount: number): string {
 
 function withAlpha(hex: string, a: number): string {
   const h = hex.replace("#", "");
-  const v = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const v =
+    h.length === 3
+      ? h
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : h;
   const r = parseInt(v.slice(0, 2), 16);
   const g = parseInt(v.slice(2, 4), 16);
   const b = parseInt(v.slice(4, 6), 16);

@@ -12,11 +12,7 @@ export default function Stats({ total, streak }: Props) {
       <div className="text-[18px] sm:text-[20px] font-semibold tracking-tight tabular-nums">
         {total.toLocaleString()}
       </div>
-      {streak > 1 && (
-        <div className="mt-1 text-[10.5px] text-white/55 tabular-nums">
-          연속 × {streak}
-        </div>
-      )}
+      {streak > 1 && <div className="mt-1 text-[10.5px] text-white/55 tabular-nums">연속 × {streak}</div>}
     </div>
   );
 }

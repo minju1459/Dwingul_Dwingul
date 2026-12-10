@@ -86,10 +86,7 @@ let sustain: SustainHandles | null = null;
 // public/sfx/sustained.mp3 가 있으면 그걸 sustained crackle 로 loop 재생.
 // 둘 다 없으면 아래의 합성 사운드(playMicroPop/startCrackle) 그대로 사용.
 
-const SAMPLE_PATHS = Array.from(
-  { length: 12 },
-  (_, i) => `/sfx/crack/crack-${String(i + 1).padStart(2, "0")}.mp3`,
-);
+const SAMPLE_PATHS = Array.from({ length: 12 }, (_, i) => `/sfx/crack/crack-${String(i + 1).padStart(2, "0")}.mp3`);
 const SUSTAINED_PATH = "/sfx/sustained.mp3";
 
 let availableSamples: string[] = [];
@@ -127,8 +124,7 @@ async function checkAssets() {
 
 function playSample(volume = 1): boolean {
   if (availableSamples.length === 0) return false;
-  const path =
-    availableSamples[Math.floor(Math.random() * availableSamples.length)];
+  const path = availableSamples[Math.floor(Math.random() * availableSamples.length)];
   const a = new Audio(path);
   a.volume = Math.max(0, Math.min(1, volume));
   // 자연스러운 다양성 위한 미세 pitch jitter
@@ -220,8 +216,7 @@ export function ensureAudio() {
   if (typeof window === "undefined") return null;
   if (!ctx) {
     const Ctor =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!Ctor) return null;
     ctx = new Ctor();
     masterGain = ctx.createGain();

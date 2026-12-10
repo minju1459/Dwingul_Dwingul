@@ -1,4 +1,4 @@
-import type { WakppuVariant, WakppuShell } from "./types";
+import type { WakppuShell, WakppuVariant } from "./types";
 
 export const VARIANTS: WakppuVariant[] = [
   {
@@ -82,9 +82,13 @@ function lighten(hex: string, amount: number): string {
 
 export function hexToRgb(hex: string): { r: number; g: number; b: number } {
   const h = hex.replace("#", "");
-  const v = h.length === 3
-    ? h.split("").map((c) => c + c).join("")
-    : h;
+  const v =
+    h.length === 3
+      ? h
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : h;
   return {
     r: parseInt(v.slice(0, 2), 16),
     g: parseInt(v.slice(2, 4), 16),

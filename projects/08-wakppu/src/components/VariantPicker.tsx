@@ -1,7 +1,7 @@
 "use client";
 
-import { VARIANTS } from "@/lib/wakppu/variants";
 import type { WakppuVariant } from "@/lib/wakppu/types";
+import { VARIANTS } from "@/lib/wakppu/variants";
 
 type Props = {
   current: WakppuVariant;
@@ -14,6 +14,7 @@ export default function VariantPicker({ current, onSelect, onOpenCustom }: Props
     <div className="flex items-center gap-2 sm:gap-3">
       {VARIANTS.map((v) => (
         <button
+          type="button"
           key={v.id}
           onClick={() => onSelect(v)}
           className="group relative w-14 h-14 sm:w-16 sm:h-16 rounded-full transition-transform active:scale-95"
@@ -33,13 +34,13 @@ export default function VariantPicker({ current, onSelect, onOpenCustom }: Props
       <div className="w-px h-8 bg-white/10 mx-1 sm:mx-2" />
 
       <button
+        type="button"
         onClick={onOpenCustom}
         className={`group relative w-14 h-14 sm:w-16 sm:h-16 rounded-full transition-transform active:scale-95 ${
           current.id === "custom" ? "ring-2 ring-white/80" : "ring-1 ring-white/15 hover:ring-white/35"
         }`}
         style={{
-          background:
-            "conic-gradient(from 200deg, #ff6fa5, #ffd76b, #7dd3fc, #86efac, #c4b5fd, #ff6fa5)",
+          background: "conic-gradient(from 200deg, #ff6fa5, #ffd76b, #7dd3fc, #86efac, #c4b5fd, #ff6fa5)",
         }}
         aria-label="직접 만들기"
       >
@@ -66,10 +67,7 @@ function ThumbSwatch({ variant, selected }: { variant: WakppuVariant; selected: 
           className="absolute inset-[10%] rounded-full"
           style={{ background: variant.shell.glaze, opacity: 0.85 }}
         />
-        <span
-          className="absolute inset-[38%] rounded-full"
-          style={{ background: "#000" }}
-        />
+        <span className="absolute inset-[38%] rounded-full" style={{ background: "#000" }} />
       </div>
     );
   }
@@ -85,7 +83,13 @@ function ThumbSwatch({ variant, selected }: { variant: WakppuVariant; selected: 
 
 function darken(hex: string, amount: number): string {
   const h = hex.replace("#", "");
-  const v = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const v =
+    h.length === 3
+      ? h
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : h;
   const r = parseInt(v.slice(0, 2), 16);
   const g = parseInt(v.slice(2, 4), 16);
   const b = parseInt(v.slice(4, 6), 16);
