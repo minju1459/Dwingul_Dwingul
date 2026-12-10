@@ -9,6 +9,7 @@ packages:
   - projects/06-birthday-cake
   - projects/07-hanroro
   - projects/08-wakppu
+  - projects/09-snowball-village
 
 # 의존성 버전은 여기서만 정한다. 앱 package.json에는 "catalog:"만 쓴다.
 catalogMode: strict
@@ -39,6 +40,23 @@ catalog:
   playwright: 1.65.2
   vitest: 5.1.2
   vitest-browser-react: 2.3.0
+  # 09 눈덩이 마을
+  "@cloudflare/vite-plugin": 1.72.1
+  "@cloudflare/workers-types": 5.20261207.1
+  "@react-three/drei": 10.7.9
+  "@react-three/fiber": 9.8.2
+  "@react-three/postprocessing": 3.2.2
+  "@tailwindcss/vite": 4.3.5
+  "@types/three": 0.187.0
+  lucide-react: 1.89.0
+  partyserver: 0.5.10
+  partysocket: 1.3.0
+  postprocessing: 6.39.6
+  pretendard: 1.3.9
+  three: 0.187.0
+  vite: 8.4.2
+  wrangler: 4.172.1
+  zustand: 5.1.0
 
 onlyBuiltDependencies:
   - esbuild

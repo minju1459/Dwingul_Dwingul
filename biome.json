@@ -4,13 +4,6 @@
   "extends": ["@dwingul/biome-config/biome"],
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
-    "includes": [
-      "**",
-      "!**/pnpm-lock.yaml",
-      "!**/*.md",
-      "!**/next-env.d.ts",
-      "!**/__screenshots__",
-      "!projects/09-snowball-village"
-    ]
+    "includes": ["**", "!**/pnpm-lock.yaml", "!**/*.md", "!**/next-env.d.ts", "!**/__screenshots__"]
   }
 }

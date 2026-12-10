@@ -15,6 +15,7 @@ disable-model-invocation: true
    pnpm lint
    pnpm test
    pnpm build
+   pnpm exec wrangler deploy --dry-run   # 올리지 않고 번들과 바인딩만 확인
    ```
 3. `src/shared/protocol.ts`가 지난 배포 이후 바뀌었다면 사람에게 알린다. 접속 중인 옛 클라이언트와 호환되는지 같이 확인한다.
 4. 사람에게 "배포해도 될까요?"라고 묻고, 답을 받은 뒤에만 실행한다.
