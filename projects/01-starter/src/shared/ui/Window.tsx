@@ -26,17 +26,14 @@ export function Window({
   showControls = true,
 }: WindowProps) {
   return (
-    <div
-      className={`window ${className ?? ""}`}
-      style={{ width, ...style }}
-    >
+    <div className={`window ${className ?? ""}`} style={{ width, ...style }}>
       <div className="title-bar">
         <div className="title-bar-text">{title}</div>
         {showControls && (
           <div className="title-bar-controls">
-            <button aria-label="Minimize" onClick={onMinimize} />
-            <button aria-label="Maximize" onClick={onMaximize} />
-            <button aria-label="Close" onClick={onClose} />
+            <button type="button" aria-label="Minimize" onClick={onMinimize} />
+            <button type="button" aria-label="Maximize" onClick={onMaximize} />
+            <button type="button" aria-label="Close" onClick={onClose} />
           </div>
         )}
       </div>

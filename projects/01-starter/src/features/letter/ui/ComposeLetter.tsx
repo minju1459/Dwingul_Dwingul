@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Window } from "@/components/window/Window";
+import { Window } from "@/shared/ui/Window";
 
 type ComposeLetterProps = {
   sent: boolean;
@@ -32,6 +32,7 @@ export function ComposeLetter({ sent, onSend }: ComposeLetterProps) {
             언젠가 또 다른 편지가 당신에게 도착할지도 몰라요.
           </div>
           <button
+            type="button"
             style={{
               fontFamily: "var(--font-pixel)",
               fontSize: 14,
@@ -83,10 +84,9 @@ export function ComposeLetter({ sent, onSend }: ComposeLetterProps) {
             marginTop: 10,
           }}
         >
-          <span style={{ fontSize: 11, color: "#666" }}>
-            글자 수: {body.length}
-          </span>
+          <span style={{ fontSize: 11, color: "#666" }}>글자 수: {body.length}</span>
           <button
+            type="button"
             onClick={onSend}
             disabled={body.trim().length < 10}
             style={{

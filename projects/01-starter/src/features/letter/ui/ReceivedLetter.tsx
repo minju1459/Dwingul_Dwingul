@@ -1,7 +1,7 @@
 "use client";
 
-import type { Letter } from "@/lib/types";
-import { Window } from "@/components/window/Window";
+import { Window } from "@/shared/ui/Window";
+import type { Letter } from "../model/types";
 
 type ReceivedLetterProps = {
   letter: Letter;
@@ -18,10 +18,7 @@ function formatDate(d: Date) {
 
 export function ReceivedLetter({ letter }: ReceivedLetterProps) {
   return (
-    <Window
-      title={`${letter.chainNumber.toLocaleString()}번째 받은 편지 - 모르는편지`}
-      width={440}
-    >
+    <Window title={`${letter.chainNumber.toLocaleString()}번째 받은 편지 - 모르는편지`} width={440}>
       <div style={{ padding: "8px 4px 4px" }}>
         <div
           style={{

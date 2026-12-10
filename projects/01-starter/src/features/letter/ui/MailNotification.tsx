@@ -1,6 +1,6 @@
 "use client";
 
-import { Window } from "@/components/window/Window";
+import { Window } from "@/shared/ui/Window";
 
 type MailNotificationProps = {
   onOpen: () => void;
@@ -44,6 +44,7 @@ export function MailNotification({ onOpen }: MailNotificationProps) {
             }}
           >
             <button
+              type="button"
               onClick={onOpen}
               style={{
                 fontFamily: "var(--font-pixel)",
@@ -55,6 +56,7 @@ export function MailNotification({ onOpen }: MailNotificationProps) {
               열어보기
             </button>
             <button
+              type="button"
               style={{
                 fontFamily: "var(--font-pixel)",
                 fontSize: 14,

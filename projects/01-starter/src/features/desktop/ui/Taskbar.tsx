@@ -1,6 +1,6 @@
 "use client";
 
-import { useClock } from "@/hooks/useClock";
+import { useClock } from "../lib/useClock";
 
 export function Taskbar() {
   const time = useClock();
@@ -24,6 +24,7 @@ export function Taskbar() {
       }}
     >
       <button
+        type="button"
         style={{
           fontFamily: "var(--font-pixel)",
           fontWeight: "bold",

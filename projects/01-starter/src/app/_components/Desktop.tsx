@@ -1,12 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { Letter } from "@/lib/types";
-import { Taskbar } from "./Taskbar";
-import { BootScreen } from "./BootScreen";
-import { ReceivedLetter } from "@/components/letter/ReceivedLetter";
-import { ComposeLetter } from "@/components/letter/ComposeLetter";
-import { MailNotification } from "@/components/letter/MailNotification";
+import { BootScreen, Taskbar } from "@/features/desktop";
+import { ComposeLetter, type Letter, MailNotification, ReceivedLetter } from "@/features/letter";
 
 type Stage = "booting" | "notification" | "reading" | "composing" | "sent";
 
@@ -68,16 +64,14 @@ export function Desktop({ previousLetter }: DesktopProps) {
 
           {(stage === "composing" || stage === "sent") && (
             <div style={{ transform: "translateY(12px) rotate(1deg)" }}>
-              <ComposeLetter
-                sent={stage === "sent"}
-                onSend={() => setStage("sent")}
-              />
+              <ComposeLetter sent={stage === "sent"} onSend={() => setStage("sent")} />
             </div>
           )}
 
           {stage === "reading" && (
             <div style={{ alignSelf: "flex-end", marginBottom: 80 }}>
               <button
+                type="button"
                 style={{
                   fontFamily: "var(--font-pixel)",
                   fontSize: 14,
