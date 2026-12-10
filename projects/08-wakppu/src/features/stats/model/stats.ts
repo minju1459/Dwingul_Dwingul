@@ -17,11 +17,17 @@ function load(): StoredStats {
   }
 }
 
-function save(s: StoredStats) {
+function save(s: StoredStats): boolean {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
-  } catch {}
+    return true;
+  } catch {
+    return false;
+  }
 }
+
+// localStorage에 못 쓰는 환경(사생활 보호 모드 등)에서는 이 탭 안에서만 센다.
+let memoryTotal: number | null = null;
 
 export function subscribeTotal(listener: () => void) {
   listeners.add(listener);
@@ -31,7 +37,7 @@ export function subscribeTotal(listener: () => void) {
 }
 
 export function getTotal() {
-  return load().total;
+  return memoryTotal ?? load().total;
 }
 
 export function getServerTotal() {
@@ -40,6 +46,7 @@ export function getServerTotal() {
 
 /** 한 번 부쉈다. 저장하고 구독자에게 알린다. */
 export function addBreak() {
-  save({ total: getTotal() + 1 });
+  const next = getTotal() + 1;
+  if (!save({ total: next })) memoryTotal = next;
   for (const l of listeners) l();
 }

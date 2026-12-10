@@ -25,3 +25,13 @@ test("부술 때마다 1씩 늘어 저장되고 구독자에게 알린다", () =
   addBreak();
   expect(listener).toHaveBeenCalledTimes(1);
 });
+
+test("저장이 막혀도 이 탭 안에서는 계속 센다", () => {
+  const setItem = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+    throw new DOMException("quota", "QuotaExceededError");
+  });
+  addBreak();
+  addBreak();
+  expect(getTotal()).toBe(2);
+  setItem.mockRestore();
+});
