@@ -3,37 +3,37 @@
 // ─── 입춘 팔레트 ───────────────────────────────────────────────────────────
 const I = {
   _: "transparent",
-  H: "#1c1417",   // 거의 검정 단발 머리
-  S: "#fcd5b4",   // 피부
-  E: "#1e1e2e",   // 눈
-  BD: "#f4a261",  // 데일밴드 (오렌지)
-  BL: "#fde68a",  // 데일밴드 밝은 줄
-  W: "#f8fafc",   // 흰 반팔 티셔츠
-  WS: "#cbd5e1",  // 티셔츠 그림자·주름
-  JB: "#3b82f6",  // 청바지
-  JD: "#1d4ed8",  // 청바지 솔기
-  RS: "#ef4444",  // 빨간 캔버스화
-  RD: "#991b1b",  // 운동화 밑창
+  H: "#1c1417", // 거의 검정 단발 머리
+  S: "#fcd5b4", // 피부
+  E: "#1e1e2e", // 눈
+  BD: "#f4a261", // 데일밴드 (오렌지)
+  BL: "#fde68a", // 데일밴드 밝은 줄
+  W: "#f8fafc", // 흰 반팔 티셔츠
+  WS: "#cbd5e1", // 티셔츠 그림자·주름
+  JB: "#3b82f6", // 청바지
+  JD: "#1d4ed8", // 청바지 솔기
+  RS: "#ef4444", // 빨간 캔버스화
+  RD: "#991b1b", // 운동화 밑창
 };
 
 // 16 × 16 픽셀 스프라이트 (입춘: 단발 소녀)
 const SPRITE_IPCHUN: string[][] = [
-  [I._,I._,I._,I.H,I.H,I.H,I.H,I.H,I.H,I.H,I.H,I._,I._,I._,I._,I._],
-  [I._,I._,I.H,I.H,I.H,I.H,I.H,I.H,I.H,I.H,I.H,I.H,I._,I._,I._,I._],
-  [I._,I.H,I.H,I.S,I.S,I.S,I.S,I.S,I.S,I.S,I.S,I.S,I.H,I.H,I._,I._],
-  [I._,I.H,I.S,I.S,I.E,I.S,I.S,I.S,I.S,I.E,I.S,I.S,I.H,I._,I._,I._],
-  [I._,I.H,I.S,I.BD,I.BL,I.S,I.S,I.S,I.S,I.S,I.S,I.S,I.H,I._,I._,I._],
-  [I._,I.H,I.S,I.S,I.S,I.S,I.S,I.S,I.S,I.S,I.S,I.S,I.S,I.H,I._,I._],
-  [I._,I._,I.H,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.H,I._,I._,I._],
-  [I._,I._,I.W,I.WS,I.W,I.W,I.W,I.W,I.W,I.WS,I.W,I.W,I.W,I._,I._,I._],
-  [I._,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I._,I._],
-  [I._,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I.W,I._,I._],
-  [I._,I._,I.JB,I.JB,I.JB,I.JB,I.JB,I.JB,I.JB,I.JB,I.JB,I.JB,I.JB,I._,I._,I._],
-  [I._,I._,I.JB,I.JB,I.JD,I.JB,I.JB,I.JB,I.JB,I.JD,I.JB,I.JB,I.JB,I._,I._,I._],
-  [I._,I._,I.JB,I.JB,I.JB,I.JB,I.JB,I.JB,I.JB,I.JB,I.JB,I.JB,I.JB,I._,I._,I._],
-  [I._,I._,I._,I.JB,I.JB,I._,I._,I._,I._,I.JB,I.JB,I._,I._,I._,I._,I._],
-  [I._,I._,I._,I.RS,I.RS,I._,I._,I._,I._,I.RS,I.RS,I._,I._,I._,I._,I._],
-  [I._,I._,I.RD,I.RD,I.RD,I._,I._,I._,I._,I.RD,I.RD,I.RD,I._,I._,I._,I._],
+  [I._, I._, I._, I.H, I.H, I.H, I.H, I.H, I.H, I.H, I.H, I._, I._, I._, I._, I._],
+  [I._, I._, I.H, I.H, I.H, I.H, I.H, I.H, I.H, I.H, I.H, I.H, I._, I._, I._, I._],
+  [I._, I.H, I.H, I.S, I.S, I.S, I.S, I.S, I.S, I.S, I.S, I.S, I.H, I.H, I._, I._],
+  [I._, I.H, I.S, I.S, I.E, I.S, I.S, I.S, I.S, I.E, I.S, I.S, I.H, I._, I._, I._],
+  [I._, I.H, I.S, I.BD, I.BL, I.S, I.S, I.S, I.S, I.S, I.S, I.S, I.H, I._, I._, I._],
+  [I._, I.H, I.S, I.S, I.S, I.S, I.S, I.S, I.S, I.S, I.S, I.S, I.S, I.H, I._, I._],
+  [I._, I._, I.H, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.H, I._, I._, I._],
+  [I._, I._, I.W, I.WS, I.W, I.W, I.W, I.W, I.W, I.WS, I.W, I.W, I.W, I._, I._, I._],
+  [I._, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I._, I._],
+  [I._, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I.W, I._, I._],
+  [I._, I._, I.JB, I.JB, I.JB, I.JB, I.JB, I.JB, I.JB, I.JB, I.JB, I.JB, I.JB, I._, I._, I._],
+  [I._, I._, I.JB, I.JB, I.JD, I.JB, I.JB, I.JB, I.JB, I.JD, I.JB, I.JB, I.JB, I._, I._, I._],
+  [I._, I._, I.JB, I.JB, I.JB, I.JB, I.JB, I.JB, I.JB, I.JB, I.JB, I.JB, I.JB, I._, I._, I._],
+  [I._, I._, I._, I.JB, I.JB, I._, I._, I._, I._, I.JB, I.JB, I._, I._, I._, I._, I._],
+  [I._, I._, I._, I.RS, I.RS, I._, I._, I._, I._, I.RS, I.RS, I._, I._, I._, I._, I._],
+  [I._, I._, I.RD, I.RD, I.RD, I._, I._, I._, I._, I.RD, I.RD, I.RD, I._, I._, I._, I._],
 ];
 
 // 나머지 곡들은 입춘 스프라이트 사용 (추후 곡별 착장 추가 예정)
@@ -57,6 +57,7 @@ export default function PixelCharacter({ isMoving = true, outfitIndex = 0, class
   return (
     <div className={`${animClass} flex flex-col items-center select-none`}>
       <svg
+        aria-hidden="true"
         width={sprite[0].length * PIXEL}
         height={sprite.length * PIXEL}
         className="pixel-art"
@@ -68,16 +69,9 @@ export default function PixelCharacter({ isMoving = true, outfitIndex = 0, class
         {sprite.map((row, y) =>
           row.map((color, x) =>
             color !== I._ ? (
-              <rect
-                key={`${x}-${y}`}
-                x={x * PIXEL}
-                y={y * PIXEL}
-                width={PIXEL}
-                height={PIXEL}
-                fill={color}
-              />
-            ) : null
-          )
+              <rect key={`${x}-${y}`} x={x * PIXEL} y={y * PIXEL} width={PIXEL} height={PIXEL} fill={color} />
+            ) : null,
+          ),
         )}
         {/* 마법 반짝이 */}
         <circle cx={2} cy={4} r={1.5} fill="#f9a8d4" opacity="0.9">

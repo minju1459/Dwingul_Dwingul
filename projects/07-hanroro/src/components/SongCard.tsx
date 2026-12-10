@@ -45,17 +45,12 @@ export default function SongCard({ song, index }: SongCardProps) {
       </p>
 
       {/* 설명 */}
-      <p className="mt-2 text-sm text-white/70 leading-relaxed line-clamp-2">
-        {song.description}
-      </p>
+      <p className="mt-2 text-sm text-white/70 leading-relaxed line-clamp-2">{song.description}</p>
 
       {/* 무드 태그 */}
       <div className="mt-3 flex flex-wrap gap-1.5">
         {song.mood.map((m) => (
-          <span
-            key={m}
-            className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-purple-200"
-          >
+          <span key={m} className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-purple-200">
             {m}
           </span>
         ))}

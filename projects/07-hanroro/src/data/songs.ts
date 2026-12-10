@@ -1,10 +1,10 @@
 export interface Song {
   title: string;
   year: string;
-  mood: string;       // 감성 한 줄
-  color: string;      // 세그먼트 포인트 색
-  skyTop: string;     // 하늘 그라디언트 상단
-  skyBottom: string;  // 하늘 그라디언트 하단
+  mood: string; // 감성 한 줄
+  color: string; // 세그먼트 포인트 색
+  skyTop: string; // 하늘 그라디언트 상단
+  skyBottom: string; // 하늘 그라디언트 하단
   groundColor: string;
   youtubeQuery: string;
   // 나중에 추가할 것들:
@@ -97,7 +97,7 @@ export const SONGS: Song[] = [
 ];
 
 // 게임 상수
-export const SEGMENT_WIDTH = 900;   // 곡당 세그먼트 px 너비
-export const GROUND_HEIGHT = 72;    // 지면 높이 px
+export const SEGMENT_WIDTH = 900; // 곡당 세그먼트 px 너비
+export const GROUND_HEIGHT = 72; // 지면 높이 px
 export const CHARACTER_SCREEN_X = 200; // 화면 내 캐릭터 고정 x 위치
-export const WORLD_SPEED = 1.6;     // 스크롤 속도 (px/frame)
+export const WORLD_SPEED = 1.6; // 스크롤 속도 (px/frame)

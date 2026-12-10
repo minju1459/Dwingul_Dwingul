@@ -58,7 +58,6 @@ export default function IpchunDialog({ onQuit, onNext }: Props) {
           width: "100%",
         }}
       >
-
         {/* 메인 질문 */}
         <h2
           style={{

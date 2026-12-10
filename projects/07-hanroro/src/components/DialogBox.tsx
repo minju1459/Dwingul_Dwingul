@@ -64,15 +64,9 @@ export default function DialogBox({ song, onContinue, onYouTube }: Props) {
             border: `1px solid ${song.color}33`,
           }}
         >
-          <p style={{ color: `${song.color}aa`, fontSize: 11, marginBottom: 4 }}>
-            {song.year}
-          </p>
-          <p style={{ color: "#fff", fontSize: 22, fontWeight: 800 }}>
-            {song.title}
-          </p>
-          <p style={{ color: "rgba(255,255,255,0.45)", fontSize: 12, marginTop: 4 }}>
-            {song.mood}
-          </p>
+          <p style={{ color: `${song.color}aa`, fontSize: 11, marginBottom: 4 }}>{song.year}</p>
+          <p style={{ color: "#fff", fontSize: 22, fontWeight: 800 }}>{song.title}</p>
+          <p style={{ color: "rgba(255,255,255,0.45)", fontSize: 12, marginTop: 4 }}>{song.mood}</p>
         </div>
 
         {/* 버튼 */}

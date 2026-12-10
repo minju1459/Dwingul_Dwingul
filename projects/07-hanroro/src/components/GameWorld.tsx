@@ -1,6 +1,6 @@
 "use client";
 
-import { SONGS, SEGMENT_WIDTH, GROUND_HEIGHT } from "@/data/songs";
+import { GROUND_HEIGHT, SEGMENT_WIDTH, SONGS } from "@/data/songs";
 
 // 체크포인트 x 위치 (각 세그먼트 80% 지점)
 export function getCheckpointX(index: number) {
@@ -135,7 +135,7 @@ export default function GameWorld() {
           >
             {j === 0 ? "♪" : "♫"}
           </span>
-        ))
+        )),
       )}
 
       {/* 세그먼트 구분선 */}
@@ -159,11 +159,7 @@ export default function GameWorld() {
 // 픽셀 장애물
 function Barrier({ color }: { color: string }) {
   return (
-    <svg
-      width={44}
-      height={56}
-      style={{ imageRendering: "pixelated", display: "block" }}
-    >
+    <svg aria-hidden="true" width={44} height={56} style={{ imageRendering: "pixelated", display: "block" }}>
       {/* 기둥 */}
       <rect x={20} y={0} width={4} height={56} fill={color} opacity={0.85} />
       {/* 판자 3개 */}

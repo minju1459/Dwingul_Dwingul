@@ -24,9 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body className={`${notoSansKr.variable} font-sans antialiased`}>
-        {children}
-      </body>
+      <body className={`${notoSansKr.variable} font-sans antialiased`}>{children}</body>
     </html>
   );
 }
