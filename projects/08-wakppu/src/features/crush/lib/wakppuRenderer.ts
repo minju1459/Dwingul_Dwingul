@@ -5,8 +5,8 @@
  * 그리기 전에 ctx.save()/translate(cx, cy) 로 들어왔다 나가는 패턴.
  */
 
-import type { DonutShell, SolidShell, WakppuShell } from "./types";
-import { withAlpha } from "./variants";
+import type { DonutShell, SolidShell, WakppuShell } from "@/shared/model/types";
+import { withAlpha } from "@/shared/model/variants";
 
 export type RenderTransform = {
   /** 클릭마다 살짝 짓눌리는 squash(가로 scale, 세로 scale). */

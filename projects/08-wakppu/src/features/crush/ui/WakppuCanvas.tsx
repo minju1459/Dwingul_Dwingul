@@ -1,17 +1,11 @@
 "use client";
 
+import { sizeCanvas, startFrameLoop } from "@dwingul/canvas";
 import { useEffect, useRef } from "react";
-import { clearField, drawCracks, makeCrackField, spawnCrack, updateCrackField } from "@/lib/wakppu/crackSystem";
-import {
-  clearShards,
-  drawShards,
-  makeShardField,
-  spawnDust,
-  spawnShards,
-  updateShardField,
-} from "@/lib/wakppu/shardSystem";
-import type { CrackStage, WakppuVariant } from "@/lib/wakppu/types";
-import { drawShell, drawSlime } from "@/lib/wakppu/wakppuRenderer";
+import type { CrackStage, WakppuVariant } from "@/shared/model/types";
+import { clearField, drawCracks, makeCrackField, spawnCrack, updateCrackField } from "../lib/crackSystem";
+import { clearShards, drawShards, makeShardField, spawnDust, spawnShards, updateShardField } from "../lib/shardSystem";
+import { drawShell, drawSlime } from "../lib/wakppuRenderer";
 
 export type WakppuCanvasHandle = {
   toLocal: (x: number, y: number) => { x: number; y: number };
@@ -77,19 +71,11 @@ export default function WakppuCanvas({ variant, onStageChange, onBreak, handleRe
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let rafId = 0;
-    let last = performance.now();
-
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
       const rect = parent.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(rect.width * dpr);
-      canvas.height = Math.floor(rect.height * dpr);
-      canvas.style.width = `${rect.width}px`;
-      canvas.style.height = `${rect.height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sizeCanvas(canvas, ctx, rect.width, rect.height, { maxDpr: 2 });
       centerRef.current = { x: rect.width / 2, y: rect.height / 2 };
       radiusRef.current = Math.min(rect.width, rect.height) * 0.32;
     };
@@ -98,9 +84,7 @@ export default function WakppuCanvas({ variant, onStageChange, onBreak, handleRe
     const ro = new ResizeObserver(resize);
     if (canvas.parentElement) ro.observe(canvas.parentElement);
 
-    const frame = (now: number) => {
-      const dt = Math.min(now - last, 50);
-      last = now;
+    const stopLoop = startFrameLoop((_now, dt) => {
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       const cx = centerRef.current.x;
@@ -222,13 +206,10 @@ export default function WakppuCanvas({ variant, onStageChange, onBreak, handleRe
 
       // 5. 파편/먼지
       drawShards(ctx, shardRef.current, cx, cy);
-
-      rafId = requestAnimationFrame(frame);
-    };
-    rafId = requestAnimationFrame(frame);
+    });
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
       ro.disconnect();
     };
   }, [onStageChange]);

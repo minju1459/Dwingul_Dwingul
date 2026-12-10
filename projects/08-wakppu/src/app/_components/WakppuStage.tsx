@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { WakppuCanvas, type WakppuCanvasHandle } from "@/features/crush";
 import {
   ensureAudio,
   ensureAudioRunning,
@@ -9,15 +10,12 @@ import {
   playReassemble,
   startCrackle,
   stopCrackle,
-} from "@/lib/wakppu/sound";
-import { addBreak, getServerTotal, getTotal, subscribeTotal } from "@/lib/wakppu/stats";
-import type { CrackStage, WakppuVariant } from "@/lib/wakppu/types";
-import { VARIANTS } from "@/lib/wakppu/variants";
-import CustomMaker from "./CustomMaker";
+} from "@/features/crush-sound";
+import { addBreak, getServerTotal, getTotal, Stats, subscribeTotal } from "@/features/stats";
+import { CustomMaker, VariantPicker } from "@/features/variant";
+import type { CrackStage, WakppuVariant } from "@/shared/model/types";
+import { VARIANTS } from "@/shared/model/variants";
 import RebuildButton from "./RebuildButton";
-import Stats from "./Stats";
-import VariantPicker from "./VariantPicker";
-import WakppuCanvas, { type WakppuCanvasHandle } from "./WakppuCanvas";
 
 const STREAK_WINDOW_MS = 1400;
 

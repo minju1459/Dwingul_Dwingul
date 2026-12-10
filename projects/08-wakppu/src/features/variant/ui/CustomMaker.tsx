@@ -2,8 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import type { WakppuVariant } from "@/lib/wakppu/types";
-import { makeCustomVariant } from "@/lib/wakppu/variants";
+import type { WakppuVariant } from "@/shared/model/types";
+import { makeCustomVariant } from "@/shared/model/variants";
 
 type Props = {
   visible: boolean;

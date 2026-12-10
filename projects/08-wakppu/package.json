@@ -11,6 +11,8 @@
     "format": "biome format --write ."
   },
   "dependencies": {
+    "@dwingul/audio": "workspace:*",
+    "@dwingul/canvas": "workspace:*",
     "framer-motion": "catalog:",
     "next": "catalog:",
     "react": "catalog:",

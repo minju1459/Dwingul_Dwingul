@@ -15,7 +15,11 @@
  * 정해진 범위 안에서 랜덤이므로 동일 사운드 반복 없음.
  */
 
-import type { CrackStage, ToneHint } from "./types";
+import { makeNoiseBuffer } from "@dwingul/audio";
+import type { CrackStage, ToneHint } from "@/shared/model/types";
+import { ensureAudio } from "./audio";
+import { engine } from "./context";
+import { playSample, startSustainedAudio, stopSustainedAudio } from "./samples";
 
 type ToneBase = {
   /** sustain noise bandpass center 범위 */
@@ -66,9 +70,6 @@ const STAGE_MUL: Record<CrackStage, { gain: number; rate: number; decay: number 
   5: { gain: 1.25, rate: 2.5, decay: 1.5 },
 };
 
-let ctx: AudioContext | null = null;
-let masterGain: GainNode | null = null;
-
 // 지속 crackle 상태
 type SustainHandles = {
   noise: AudioBufferSourceNode;
@@ -81,193 +82,18 @@ type SustainHandles = {
 };
 let sustain: SustainHandles | null = null;
 
-// ─── 외부 오디오 파일 우선 사용 (유튜브에서 받은 mp3 등) ──────────────
-// public/sfx/crack/crack-01.mp3 ~ crack-NN.mp3 가 있으면 그걸 micro-pop 으로 재생.
-// public/sfx/sustained.mp3 가 있으면 그걸 sustained crackle 로 loop 재생.
-// 둘 다 없으면 아래의 합성 사운드(playMicroPop/startCrackle) 그대로 사용.
-
-const SAMPLE_PATHS = Array.from({ length: 12 }, (_, i) => `/sfx/crack/crack-${String(i + 1).padStart(2, "0")}.mp3`);
-const SUSTAINED_PATH = "/sfx/sustained.mp3";
-
-let availableSamples: string[] = [];
-let sustainedPath: string | null = null;
-let assetsChecked = false;
-
-// sustained 는 첫 1초만 잘라서 loop. AudioBuffer 디코드 한 번만.
-const SUSTAINED_LOOP_SECONDS = 1.0;
-let sustainedBuffer: AudioBuffer | null = null;
-let sustainedLoading: Promise<AudioBuffer | null> | null = null;
-let sustainedNode: AudioBufferSourceNode | null = null;
-let sustainedGain: GainNode | null = null;
-
-async function checkAssets() {
-  if (assetsChecked) return;
-  assetsChecked = true;
-  if (typeof window === "undefined") return;
-  const checks = await Promise.all(
-    SAMPLE_PATHS.map((p) =>
-      fetch(p, { method: "HEAD" })
-        .then((r) => (r.ok ? p : null))
-        .catch(() => null),
-    ),
-  );
-  availableSamples = checks.filter((p): p is string => p !== null);
-  try {
-    const r = await fetch(SUSTAINED_PATH, { method: "HEAD" });
-    if (r.ok) {
-      sustainedPath = SUSTAINED_PATH;
-      // 미리 디코드해 두면 첫 startCrackle 호출에서 바로 사용 가능
-      if (ctx) void loadSustainedBuffer(ctx);
-    }
-  } catch {}
-}
-
-function playSample(volume = 1): boolean {
-  if (availableSamples.length === 0) return false;
-  const path = availableSamples[Math.floor(Math.random() * availableSamples.length)];
-  const a = new Audio(path);
-  a.volume = Math.max(0, Math.min(1, volume));
-  // 자연스러운 다양성 위한 미세 pitch jitter
-  a.playbackRate = 0.92 + Math.random() * 0.16;
-  void a.play().catch(() => {});
-  return true;
-}
-
-async function loadSustainedBuffer(c: AudioContext): Promise<AudioBuffer | null> {
-  if (sustainedBuffer) return sustainedBuffer;
-  if (sustainedLoading) return sustainedLoading;
-  if (!sustainedPath) return null;
-  sustainedLoading = (async () => {
-    try {
-      const r = await fetch(sustainedPath!);
-      if (!r.ok) return null;
-      const arr = await r.arrayBuffer();
-      const buf = await c.decodeAudioData(arr);
-      sustainedBuffer = buf;
-      return buf;
-    } catch {
-      return null;
-    }
-  })();
-  return sustainedLoading;
-}
-
-function startSustainedAudio(volume = 1): boolean {
-  const c = ctx;
-  const mg = masterGain;
-  if (!c || !mg) return false;
-  if (!sustainedPath && !sustainedBuffer) return false;
-
-  // 이미 재생 중이면 볼륨만 따라가기
-  if (sustainedNode && sustainedGain) {
-    sustainedGain.gain.cancelScheduledValues(c.currentTime);
-    sustainedGain.gain.linearRampToValueAtTime(volume, c.currentTime + 0.05);
-    return true;
-  }
-
-  // 아직 decode 안 됐으면 비동기로 시작 — 이번 호출은 false 반환해서 합성으로 잠깐 fallback
-  if (!sustainedBuffer) {
-    void loadSustainedBuffer(c).then((buf) => {
-      if (buf && !sustainedNode) {
-        // 디코드 완료 직후 자동 시작 (사용자가 아직 누르고 있으면)
-        // -- 정책상 여기서는 시작하지 않음. 다음 startCrackle 호출 때 잡힘.
-      }
-    });
-    return false;
-  }
-
-  const src = c.createBufferSource();
-  src.buffer = sustainedBuffer;
-  src.loop = true;
-  src.loopStart = 0;
-  // 파일이 1초보다 짧으면 전체를 loop, 길면 첫 1초만
-  src.loopEnd = Math.min(SUSTAINED_LOOP_SECONDS, sustainedBuffer.duration);
-
-  const g = c.createGain();
-  g.gain.setValueAtTime(0, c.currentTime);
-  g.gain.linearRampToValueAtTime(volume, c.currentTime + 0.04);
-
-  src.connect(g);
-  g.connect(mg);
-  src.start(0);
-
-  sustainedNode = src;
-  sustainedGain = g;
-  return true;
-}
-
-function stopSustainedAudio() {
-  const c = ctx;
-  if (!c || !sustainedNode || !sustainedGain) return;
-  const node = sustainedNode;
-  const g = sustainedGain;
-  const now = c.currentTime;
-  g.gain.cancelScheduledValues(now);
-  g.gain.setValueAtTime(g.gain.value, now);
-  g.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-  try {
-    node.stop(now + 0.22);
-  } catch {}
-  sustainedNode = null;
-  sustainedGain = null;
-}
-
-export function ensureAudio() {
-  if (typeof window === "undefined") return null;
-  if (!ctx) {
-    const Ctor =
-      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!Ctor) return null;
-    ctx = new Ctor();
-    masterGain = ctx.createGain();
-    masterGain.gain.value = 0.85;
-    masterGain.connect(ctx.destination);
-  }
-  if (ctx.state === "suspended") void ctx.resume();
-  void checkAssets();
-  return ctx;
-}
-
-/**
- * iOS / 모바일 Safari 등 user-gesture 가 필수인 환경에서 AudioContext
- * 가 실제로 running 상태로 들어갈 때까지 await. pointerdown 핸들러에서
- * 사운드 재생 전에 한 번 호출.
- */
-export async function ensureAudioRunning(): Promise<AudioContext | null> {
-  const c = ensureAudio();
-  if (!c) return null;
-  if (c.state === "suspended") {
-    try {
-      await c.resume();
-    } catch {}
-  }
-  // 디코드도 완료될 때까지 기다림 — 처음 누름에 mp3 가 바로 깔리도록
-  if (sustainedPath && !sustainedBuffer) {
-    try {
-      await loadSustainedBuffer(c);
-    } catch {}
-  }
-  return c;
-}
-
 function rand(a: number, b: number) {
   return a + Math.random() * (b - a);
 }
 
-function makeLoopNoiseBuffer(seconds: number) {
-  const c = ctx!;
-  const len = Math.max(1, Math.floor(seconds * c.sampleRate));
-  const buf = c.createBuffer(1, len, c.sampleRate);
-  const d = buf.getChannelData(0);
-  // 종이/왁스 깨지는 듯한 결을 흉내 — 흰 노이즈에 미세 자글거림
-  for (let i = 0; i < len; i++) {
-    // 흰 노이즈
-    let s = Math.random() * 2 - 1;
-    // 가끔 spike (얇은 균열 톤)
-    if (Math.random() < 0.003) s = (Math.random() * 2 - 1) * 1.6;
-    d[i] = s;
-  }
-  return buf;
+// 종이/왁스 깨지는 듯한 결을 흉내 — 흰 노이즈에 가끔 spike (얇은 균열 톤)
+function crackleSample() {
+  const s = Math.random() * 2 - 1;
+  return Math.random() < 0.003 ? (Math.random() * 2 - 1) * 1.6 : s;
+}
+
+function makeLoopNoiseBuffer(c: AudioContext, seconds: number) {
+  return makeNoiseBuffer(c, seconds, crackleSample);
 }
 
 /**
@@ -292,7 +118,7 @@ function hasUserAudio(): boolean {
 
 export function startCrackle(stage: CrackStage, tone: ToneHint) {
   const c = ensureAudio();
-  const mg = masterGain;
+  const mg = engine.master();
   if (!c || !mg) return;
   if (stage === 0) return;
 
@@ -326,7 +152,7 @@ export function startCrackle(stage: CrackStage, tone: ToneHint) {
 
   // 처음 진입
   const noise = c.createBufferSource();
-  noise.buffer = makeLoopNoiseBuffer(2.0);
+  noise.buffer = makeLoopNoiseBuffer(c, 2.0);
   noise.loop = true;
 
   const bp = c.createBiquadFilter();
@@ -386,7 +212,7 @@ function schedulePopLoop(stage: CrackStage, tone: ToneHint) {
 export function stopCrackle() {
   // sustained mp3 가 켜져있으면 그걸 먼저 끔
   stopSustainedAudio();
-  const c = ctx;
+  const c = engine.context();
   const s = sustain;
   if (!c || !s) return;
   const now = c.currentTime;
@@ -404,7 +230,7 @@ export function stopCrackle() {
  */
 export function playMicroPop(stage: CrackStage, tone: ToneHint, scale = 1) {
   const c = ensureAudio();
-  const mg = masterGain;
+  const mg = engine.master();
   if (!c || !mg) return;
   if (stage === 0) return;
 
@@ -447,7 +273,7 @@ export function playMicroPop(stage: CrackStage, tone: ToneHint, scale = 1) {
 
   // Layer B — 짧은 노이즈 burst (자글거림)
   const noise = c.createBufferSource();
-  noise.buffer = makeLoopNoiseBuffer(Math.max(0.04, dur + 0.02));
+  noise.buffer = makeLoopNoiseBuffer(c, Math.max(0.04, dur + 0.02));
   const bp = c.createBiquadFilter();
   bp.type = "bandpass";
   bp.frequency.value = rand(base.bpFreq[0], base.bpFreq[1]);
@@ -486,7 +312,7 @@ export function playMicroPop(stage: CrackStage, tone: ToneHint, scale = 1) {
  */
 export function playReassemble() {
   const c = ensureAudio();
-  const mg = masterGain;
+  const mg = engine.master();
   if (!c || !mg) return;
   // mp3 모드면 합성 톤 모두 무음
   if (hasUserAudio()) return;
@@ -510,7 +336,7 @@ export function playReassemble() {
  */
 export function playJingle() {
   const c = ensureAudio();
-  const mg = masterGain;
+  const mg = engine.master();
   if (!c || !mg) return;
   // mp3 모드면 합성 톤 모두 무음
   if (hasUserAudio()) return;

@@ -1,4 +1,4 @@
-import WakppuStage from "@/components/WakppuStage";
+import WakppuStage from "./_components/WakppuStage";
 
 export default function Page() {
   return <WakppuStage />;

@@ -1,7 +1,7 @@
 "use client";
 
-import type { WakppuVariant } from "@/lib/wakppu/types";
-import { VARIANTS } from "@/lib/wakppu/variants";
+import type { WakppuVariant } from "@/shared/model/types";
+import { VARIANTS } from "@/shared/model/variants";
 
 type Props = {
   current: WakppuVariant;
