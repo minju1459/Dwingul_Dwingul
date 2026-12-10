@@ -29,7 +29,7 @@
 - [x] 3-06 생일 축하해 (packages/canvas 사용)
 - [x] 3-07 한로로 Universe
 - [x] 3-08 WAKPPU (+ packages/audio, canvas 사용)
-- [ ] 3-09 눈덩이 마을 (packages/audio 사용, catalog 편입)
+- [x] 3-09 눈덩이 마을 (packages/audio 사용, catalog 편입)
 - [ ] 4. README 정리
 
 ## 결정 기록
@@ -52,6 +52,7 @@
 
 | 날짜 | 한 일 | 다음 |
 |---|---|---|
+| 2026-12-10 | 09 이전. 앱 lockfile·biome.json을 없애고 의존성을 catalog로. 효과음 엔진은 `@dwingul/audio`. 타이틀 화면 스크린샷 테스트 추가. `wrangler deploy --dry-run`까지만 확인, 실제 배포는 안 함 | 루트 README |
 | 2026-12-10 | 08 이전. `packages/audio`를 만들고 sound.ts를 네 파일로 나눠 기준선 항목을 지움(사용자 승인). 렌더 중 ref 쓰기는 effect로, 부순 횟수는 `useSyncExternalStore`로. 브라우저로 누르기→완파→카운트 증가 확인 | 09 이전 |
 | 2026-12-10 | 07 이전. framer-motion 15로 올리고 브라우저로 엔딩까지 재생 확인. Biome 포맷 후 500줄을 넘어 배경 조각을 분리. 안 쓰는 다음 에피소드 코드는 `features/song-world`에 남김 | 08 이전 |
 | 2026-12-10 | 06 이전. 렌더 중 ref 쓰기(phaseRef)를 없앰. 촛불·색종이 캔버스는 `packages/canvas`. 브라우저 테스트에서 next/image가 `process.env`를 읽어서 browser 프로젝트에만 `define` | 07 이전 |

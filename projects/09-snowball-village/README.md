@@ -149,7 +149,8 @@ Three.js (React Three Fiber · drei · postprocessing)
 Tailwind CSS v4 · zustand · lucide
 PartyServer (Cloudflare Workers + Durable Objects)  ← 마을 하나 = 방 하나
 Web Audio API (효과음 · 오르골 직접 합성)
-Biome · Vitest
+Biome · Vitest (Browser Mode 스크린샷)
+@dwingul/audio (AudioContext · 노이즈 버퍼, 레포 공용 패키지)
 ```
 
 ```
@@ -168,12 +169,11 @@ src/
 ## 🚀 실행
 
 ```bash
-pnpm i
+pnpm install      # 레포 루트에서 한 번
+cd projects/09-snowball-village
 pnpm dev          # http://localhost:5173 — 탭 두 개 열면 같이 놀기 테스트
-pnpm dev --host   # 같은 와이파이의 폰에서 접속
-
-npx wrangler login
-pnpm run deploy   # Cloudflare에 배포 → 나온 링크를 친구한테!
+pnpm test
+pnpm run deploy   # wrangler 로그인 필요. Cloudflare에 배포
 ```
 
 <br />

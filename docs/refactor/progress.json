@@ -131,13 +131,13 @@
       "id": "09-snowball-village",
       "kind": "vite",
       "checks": {
-        "workspace": false,
-        "catalog": false,
-        "typecheck": false,
-        "test": false,
-        "build": false,
-        "shared-packages": false,
-        "readme": false
+        "workspace": true,
+        "catalog": true,
+        "typecheck": true,
+        "test": true,
+        "build": true,
+        "shared-packages": true,
+        "readme": true
       }
     }
   ]
