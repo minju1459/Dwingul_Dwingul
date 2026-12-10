@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { CAKE_IMAGE_ASPECT, CAKE_IMAGE_SRC } from "@/lib/candleConfig";
+import { CAKE_IMAGE_ASPECT, CAKE_IMAGE_SRC } from "../model/candleConfig";
 import FlameCanvas, { type FlameCanvasHandle } from "./FlameCanvas";
 
 type Props = {

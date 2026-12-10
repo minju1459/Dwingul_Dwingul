@@ -1,5 +1,6 @@
 "use client";
 
+import { sizeCanvas, startFrameLoop } from "@dwingul/canvas";
 import { useEffect, useRef } from "react";
 import {
   type ConfettiPiece,
@@ -7,7 +8,7 @@ import {
   spawnConfettiCannon,
   spawnConfettiRainStep,
   updateAndDrawConfetti,
-} from "@/lib/confetti";
+} from "../lib/confetti";
 
 export type ConfettiHandle = {
   burst: (x: number, y: number, count?: number) => void;
@@ -29,24 +30,15 @@ export default function ConfettiLayer({ handleRef }: Props) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let rafId = 0;
-    let lastTs = performance.now();
     let rainAccum = 0;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
-      canvas.style.width = `${window.innerWidth}px`;
-      canvas.style.height = `${window.innerHeight}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sizeCanvas(canvas, ctx, window.innerWidth, window.innerHeight, { maxDpr: 2 });
     };
     resize();
     window.addEventListener("resize", resize);
 
-    const frame = (ts: number) => {
-      const dt = Math.min(ts - lastTs, 50);
-      lastTs = ts;
+    const stopLoop = startFrameLoop((ts, dt) => {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
       // 지속 rain — celebration 진입 후 약 5초간
@@ -62,12 +54,10 @@ export default function ConfettiLayer({ handleRef }: Props) {
       }
 
       updateAndDrawConfetti(ctx, piecesRef.current, dt);
-      rafId = requestAnimationFrame(frame);
-    };
-    rafId = requestAnimationFrame(frame);
+    });
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
       window.removeEventListener("resize", resize);
     };
   }, []);

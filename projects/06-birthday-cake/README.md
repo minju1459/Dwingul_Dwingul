@@ -18,7 +18,7 @@
 `public/cake-base.png` 위치에 **불 꺼진 케이크 PNG** 한 장을 저장해야 함.
 - 권장 사이즈: 1394 × 1147 (또는 동일 비율)
 - 투명 또는 흰 배경 둘 다 OK (`object-contain` 으로 표시됨)
-- 5개 초 끝(심지 끝) 좌표가 [src/lib/candleConfig.ts](src/lib/candleConfig.ts) 의
+- 5개 초 끝(심지 끝) 좌표가 [candleConfig.ts](src/features/cake/model/candleConfig.ts) 의
   `CANDLE_ANCHORS` 와 맞아야 함. 이미지 교체 시 좌표 미세 조정 필요.
 
 ## 실행

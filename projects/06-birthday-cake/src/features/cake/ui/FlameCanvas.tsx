@@ -1,8 +1,9 @@
 "use client";
 
+import { sizeCanvas, startFrameLoop } from "@dwingul/canvas";
 import { useEffect, useRef } from "react";
-import { CANDLE_ANCHORS } from "@/lib/candleConfig";
-import { type Candle, drawCandle, makeCandle, setCandleState } from "@/lib/flameRenderer";
+import { type Candle, drawCandle, makeCandle, setCandleState } from "../lib/flameRenderer";
+import { CANDLE_ANCHORS } from "../model/candleConfig";
 
 export type FlameCanvasHandle = {
   extinguishNext: () => boolean;
@@ -34,9 +35,6 @@ export default function FlameCanvas({ onAllOut, onCandleOut, handleRef }: Props)
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let rafId = 0;
-    let lastTs = performance.now();
-
     const now0 = performance.now();
     candlesRef.current = CANDLE_ANCHORS.map((a) => makeCandle(a, now0));
 
@@ -44,16 +42,11 @@ export default function FlameCanvas({ onAllOut, onCandleOut, handleRef }: Props)
       const parent = canvas.parentElement;
       if (!parent) return;
       const rect = parent.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const headroom = Math.round(rect.height * HEAD_ROOM_RATIO);
       const totalW = rect.width;
       const totalH = rect.height + headroom;
-      canvas.width = Math.floor(totalW * dpr);
-      canvas.height = Math.floor(totalH * dpr);
-      canvas.style.width = `${totalW}px`;
-      canvas.style.height = `${totalH}px`;
+      sizeCanvas(canvas, ctx, totalW, totalH, { maxDpr: 2 });
       canvas.style.top = `-${headroom}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cakeOriginYRef.current = headroom;
       cakeWidthRef.current = totalW;
       cakeHeightRef.current = rect.height;
@@ -63,9 +56,7 @@ export default function FlameCanvas({ onAllOut, onCandleOut, handleRef }: Props)
     const ro = new ResizeObserver(resize);
     if (canvas.parentElement) ro.observe(canvas.parentElement);
 
-    const frame = (ts: number) => {
-      const dt = Math.min(ts - lastTs, 50);
-      lastTs = ts;
+    const stopLoop = startFrameLoop((ts, dt) => {
       const totalW = canvas.clientWidth;
       const totalH = canvas.clientHeight;
       ctx.clearRect(0, 0, totalW, totalH);
@@ -84,12 +75,10 @@ export default function FlameCanvas({ onAllOut, onCandleOut, handleRef }: Props)
         allOutFiredRef.current = true;
         onAllOut?.();
       }
-      rafId = requestAnimationFrame(frame);
-    };
-    rafId = requestAnimationFrame(frame);
+    });
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
       ro.disconnect();
     };
   }, [onAllOut]);

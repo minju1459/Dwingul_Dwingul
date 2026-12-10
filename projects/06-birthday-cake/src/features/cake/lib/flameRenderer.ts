@@ -1,4 +1,4 @@
-import type { CandleAnchor } from "./candleConfig";
+import type { CandleAnchor } from "../model/candleConfig";
 
 export type CandleState = "lit" | "extinguishing" | "ember" | "out";
 

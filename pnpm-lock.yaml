@@ -337,6 +337,9 @@ importers:
 
   projects/06-birthday-cake:
     dependencies:
+      '@dwingul/canvas':
+        specifier: workspace:*
+        version: link:../../packages/canvas
       next:
         specifier: 'catalog:'
         version: 16.5.1(@types/node@22.20.7)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

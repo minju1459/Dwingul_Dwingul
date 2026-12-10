@@ -57,7 +57,7 @@ pnpm build && timeout 8 xvfb-run -a pnpm exec electron . --no-sandbox   # 리눅
 - 06, 08에는 React Compiler 규칙 위반(렌더 중 ref 접근, effect 안 setState)이 있다. 목록은 `docs/refactor/AUDIT.md`. ESLint를 지우면 이 검사가 사라지니 이전할 때 먼저 고친다.
 - 05는 `openai` SDK로 Gemini를 부른다. 키가 없으면 mock으로 답하는 게 정상이다. `.env.local`은 읽지 않는다.
 - 03은 `public/sounds/rain.mp3`를 읽는데 파일이 레포에 없다. 고치기 전에 물어본다.
-- 06 케이크 이미지는 `public/cake_base.png`(밑줄)다. 촛불 좌표 `src/lib/candleConfig.ts`가 이 이미지에 맞춰져 있다.
+- 06 케이크 이미지는 `public/cake_base.png`(밑줄)다. 촛불 좌표 `src/features/cake/model/candleConfig.ts`가 이 이미지에 맞춰져 있다.
 - 09 배포는 `pnpm run deploy`다. `pnpm deploy`는 pnpm 내장 명령이라 다른 일을 한다.
 - 마이크(06)는 localhost나 HTTPS에서만 된다.
 

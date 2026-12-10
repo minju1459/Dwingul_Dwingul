@@ -1,4 +1,4 @@
-import BirthdayScene from "@/components/BirthdayScene";
+import BirthdayScene from "./_components/BirthdayScene";
 
 export default function Page() {
   return <BirthdayScene />;

@@ -1,6 +1,6 @@
 "use client";
 
-import type { MicState } from "@/lib/useClapDetection";
+import type { MicState } from "@/features/clap";
 
 type Props = {
   phase: "intro" | "listening" | "celebrating";

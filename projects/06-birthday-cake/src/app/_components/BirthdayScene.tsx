@@ -1,14 +1,11 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { CANDLE_ANCHORS } from "@/lib/candleConfig";
-import { useClapDetection } from "@/lib/useClapDetection";
-import CakeStage from "./CakeStage";
-import Celebration from "./Celebration";
-import ConfettiLayer, { type ConfettiHandle } from "./ConfettiLayer";
-import type { FlameCanvasHandle } from "./FlameCanvas";
+import { CANDLE_ANCHORS, CakeStage, type FlameCanvasHandle } from "@/features/cake";
+import { Celebration, ReplayButton } from "@/features/celebration";
+import { useClapDetection } from "@/features/clap";
+import { type ConfettiHandle, ConfettiLayer } from "@/features/confetti";
 import Hint from "./Hint";
-import ReplayButton from "./ReplayButton";
 
 type Phase = "intro" | "listening" | "celebrating";
 
