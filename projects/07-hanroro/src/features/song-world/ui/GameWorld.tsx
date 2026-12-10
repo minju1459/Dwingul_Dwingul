@@ -1,6 +1,6 @@
 "use client";
 
-import { GROUND_HEIGHT, SEGMENT_WIDTH, SONGS } from "@/data/songs";
+import { GROUND_HEIGHT, SEGMENT_WIDTH, SONGS } from "../model/songs";
 
 // 체크포인트 x 위치 (각 세그먼트 80% 지점)
 export function getCheckpointX(index: number) {

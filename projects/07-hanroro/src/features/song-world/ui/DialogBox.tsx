@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { Song } from "@/data/songs";
+import type { Song } from "../model/songs";
 
 interface Props {
   song: Song;

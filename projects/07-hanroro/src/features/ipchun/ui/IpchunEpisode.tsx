@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import PixelCharacter from "@/shared/ui/PixelCharacter";
 import IpchunDialog from "./IpchunDialog";
 import {
   BlueFinalFlower,
@@ -12,7 +13,6 @@ import {
   TREES,
   WindLines,
 } from "./IpchunScenery";
-import PixelCharacter from "./PixelCharacter";
 
 // ─── 월드 상수 ─────────────────────────────────────────────────────────────
 const GROUND_H = 72;
