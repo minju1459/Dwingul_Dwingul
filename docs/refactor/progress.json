@@ -115,16 +115,16 @@
       "id": "08-wakppu",
       "kind": "next",
       "checks": {
-        "workspace": false,
-        "biome": false,
-        "typecheck": false,
-        "test": false,
-        "visual": false,
-        "build": false,
-        "fsd": false,
-        "compiler": false,
-        "shared-packages": false,
-        "readme": false
+        "workspace": true,
+        "biome": true,
+        "typecheck": true,
+        "test": true,
+        "visual": true,
+        "build": true,
+        "fsd": true,
+        "compiler": true,
+        "shared-packages": true,
+        "readme": true
       }
     },
     {
