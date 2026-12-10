@@ -1,23 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { LiveStats } from "@/components/stats/LiveStats";
+import { useEffect, useRef, useState } from "react";
 import { BigButton } from "@/components/button/BigButton";
+import { LiveStats } from "@/components/stats/LiveStats";
 import { useFakeRealtime } from "@/hooks/useFakeRealtime";
 
+const RIPPLE_MS = 900;
+
 export function NightScene() {
-  const { state, lastPress, pressLocal } = useFakeRealtime();
   const [globalRipples, setGlobalRipples] = useState<number[]>([]);
+  const rippleTimers = useRef(new Set<ReturnType<typeof setTimeout>>());
+
+  // 다른 사람이 누를 때마다 화면 전체에 물결을 한 번 띄웠다가 지운다.
+  const { state, remotePressCount, pressLocal } = useFakeRealtime({
+    onRemotePress: () => {
+      const id = Date.now();
+      setGlobalRipples((arr) => [...arr, id]);
+      const timer = setTimeout(() => {
+        rippleTimers.current.delete(timer);
+        setGlobalRipples((arr) => arr.filter((n) => n !== id));
+      }, RIPPLE_MS);
+      rippleTimers.current.add(timer);
+    },
+  });
 
   useEffect(() => {
-    if (!lastPress || lastPress.origin !== "remote") return;
-    const id = Date.now();
-    setGlobalRipples((arr) => [...arr, id]);
-    const timer = setTimeout(() => {
-      setGlobalRipples((arr) => arr.filter((n) => n !== id));
-    }, 900);
-    return () => clearTimeout(timer);
-  }, [lastPress]);
+    const timers = rippleTimers.current;
+    return () => {
+      for (const t of timers) clearTimeout(t);
+    };
+  }, []);
 
   return (
     <div
@@ -53,7 +65,7 @@ export function NightScene() {
       </div>
 
       <div style={{ position: "relative", zIndex: 1 }}>
-        <BigButton onPress={pressLocal} lastPress={lastPress} />
+        <BigButton onPress={pressLocal} remotePressCount={remotePressCount} />
       </div>
 
       {globalRipples.map((id) => (
@@ -64,8 +76,7 @@ export function NightScene() {
             position: "fixed",
             inset: 0,
             pointerEvents: "none",
-            background:
-              "radial-gradient(circle at center, rgba(255,90,90,0.05) 0%, transparent 60%)",
+            background: "radial-gradient(circle at center, rgba(255,90,90,0.05) 0%, transparent 60%)",
             animation: "global-ripple 0.9s ease-out forwards",
             zIndex: 0,
           }}

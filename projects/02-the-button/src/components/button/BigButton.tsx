@@ -1,24 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import type { PressEvent } from "@/lib/types";
+import { useState } from "react";
 
 type BigButtonProps = {
   onPress: () => void;
-  lastPress: PressEvent | null;
+  /** 다른 사람이 누른 횟수. 바뀌면 버튼이 한 번 흔들린다. */
+  remotePressCount: number;
 };
 
 const PRESS_DEPTH = 14;
 
-export function BigButton({ onPress, lastPress }: BigButtonProps) {
+export function BigButton({ onPress, remotePressCount }: BigButtonProps) {
   const [pressing, setPressing] = useState(false);
-  const [remoteShake, setRemoteShake] = useState(0);
-
-  useEffect(() => {
-    if (lastPress?.origin === "remote") {
-      setRemoteShake((n) => n + 1);
-    }
-  }, [lastPress]);
 
   const handlePress = () => {
     onPress();
@@ -31,7 +24,7 @@ export function BigButton({ onPress, lastPress }: BigButtonProps) {
       type="button"
       onClick={handlePress}
       aria-label="누르기"
-      key={`shake-${remoteShake}`}
+      key={`shake-${remotePressCount}`}
       style={{
         background: "transparent",
         border: 0,
@@ -40,12 +33,7 @@ export function BigButton({ onPress, lastPress }: BigButtonProps) {
         animation: pressing ? undefined : "container-shake 0.5s ease-in-out",
       }}
     >
-      <svg
-        width={440}
-        height={320}
-        viewBox="0 0 440 320"
-        style={{ display: "block" }}
-      >
+      <svg width={440} height={320} viewBox="0 0 440 320" style={{ display: "block" }} aria-hidden="true">
         <defs>
           <radialGradient id="baseTopGrad" cx="50%" cy="35%" r="65%">
             <stop offset="0%" stopColor="#e6e6ec" />
@@ -99,14 +87,7 @@ export function BigButton({ onPress, lastPress }: BigButtonProps) {
         </defs>
 
         {/* 바닥 그림자 */}
-        <ellipse
-          cx="220"
-          cy="290"
-          rx="180"
-          ry="12"
-          fill="rgba(0,0,0,0.7)"
-          filter="url(#groundShadow)"
-        />
+        <ellipse cx="220" cy="290" rx="180" ry="12" fill="rgba(0,0,0,0.7)" filter="url(#groundShadow)" />
 
         {/* 흰 받침대 옆면 (실린더) */}
         <path
@@ -117,9 +98,7 @@ export function BigButton({ onPress, lastPress }: BigButtonProps) {
         {/* === 빨간 디스크 (눌리면 translateY) === */}
         <g
           style={{
-            transform: pressing
-              ? `translateY(${PRESS_DEPTH}px)`
-              : "translateY(0)",
+            transform: pressing ? `translateY(${PRESS_DEPTH}px)` : "translateY(0)",
             transition: "transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1)",
             transformBox: "view-box",
           }}
@@ -131,48 +110,18 @@ export function BigButton({ onPress, lastPress }: BigButtonProps) {
           />
 
           {/* 디스크 윗면 */}
-          <ellipse
-            cx="220"
-            cy="150"
-            rx="135"
-            ry="22"
-            fill="url(#discTopGrad)"
-          />
+          <ellipse cx="220" cy="150" rx="135" ry="22" fill="url(#discTopGrad)" />
 
           {/* 윗면 하이라이트 (큰 반사광) */}
-          <ellipse
-            cx="195"
-            cy="138"
-            rx="80"
-            ry="10"
-            fill="url(#discHighlight)"
-          />
+          <ellipse cx="195" cy="138" rx="80" ry="10" fill="url(#discHighlight)" />
         </g>
 
         {/* === 흰 받침대 윗면 — 디스크 다음에 그려서 디스크 하단을 가림 === */}
-        <ellipse
-          cx="220"
-          cy="225"
-          rx="180"
-          ry="22"
-          fill="url(#baseTopGrad)"
-        />
+        <ellipse cx="220" cy="225" rx="180" ry="22" fill="url(#baseTopGrad)" />
 
         {/* 디스크 밑의 그림자 — 디스크가 받침에 박혀 보이는 효과 */}
-        <ellipse
-          cx="220"
-          cy="218"
-          rx="140"
-          ry="16"
-          fill="rgba(0,0,0,0.55)"
-        />
-        <ellipse
-          cx="220"
-          cy="220"
-          rx="135"
-          ry="12"
-          fill="rgba(0,0,0,0.4)"
-        />
+        <ellipse cx="220" cy="218" rx="140" ry="16" fill="rgba(0,0,0,0.55)" />
+        <ellipse cx="220" cy="220" rx="135" ry="12" fill="rgba(0,0,0,0.4)" />
       </svg>
 
       <style>{`

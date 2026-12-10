@@ -5,9 +5,7 @@
   --bg: #000000;
   --text-soft: #f0f0f5;
   --text-dim: #6b6b80;
-  --font-display:
-    "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
-    "Malgun Gothic", sans-serif;
+  --font-display: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
 html,

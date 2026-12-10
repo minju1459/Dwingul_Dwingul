@@ -25,7 +25,7 @@ function generateStars(): Star[] {
 }
 
 export function Stars() {
-  const stars = useMemo(generateStars, []);
+  const stars = useMemo(() => generateStars(), []);
 
   return (
     <div
