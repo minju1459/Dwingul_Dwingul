@@ -21,7 +21,7 @@
 
 - [x] 1. 하네스
 - [x] 2. 루트 workspace
-- [ ] 3-01 모르는 편지
+- [x] 3-01 모르는 편지
 - [ ] 3-02 안자는 사람
 - [ ] 3-03 비 오는 날의 메모 (+ packages/canvas)
 - [ ] 3-04 나고먐미인데 (TS 전환만)
@@ -40,6 +40,7 @@
 | 2026-12-10 | Next는 16.5.1 | 16.5.x 중 최신 |
 | 2026-12-10 | ESLint를 지우면 React Compiler 규칙 검사도 사라진다. Compiler를 켜기 전에 기준선의 위반을 먼저 고친다 | Biome에는 react-hooks v7 Compiler 규칙이 없다 |
 | 2026-12-10 | 앱은 옮길 때마다 workspace `packages`에 넣고, 루트 biome.json 제외 목록에서 뺀다 | 안 옮긴 npm 앱이 같이 설치·검사되지 않게 |
+| 2026-12-10 | 전역 CSS는 `src/shared/styles/globals.css`. 브라우저 테스트가 app 층을 import 하지 않게 | 구조 검사가 잡았다 |
 | 2026-12-10 | Biome는 마크다운을 포맷하지 않는다(`!**/*.md`) | 한글 표 정렬이 깨진다 |
 | 2026-12-10 | FSD는 app / features / shared 세 층만 | 한 화면짜리 앱이라 층이 더 있으면 빈 폴더만 늘어난다 |
 | 2026-12-10 | 04는 TS 전환과 타입체크까지만 | macOS 전용이라 여기서 실행 확인을 못 한다 |
@@ -50,5 +51,6 @@
 
 | 날짜 | 한 일 | 다음 |
 |---|---|---|
+| 2026-12-10 | 01 이전. 스크린샷 테스트는 설치된 Chrome(`channel: "chrome"`)으로 돈다. 컨테이너에서 Playwright 브라우저 다운로드가 막혀 있었다 | 02 이전 |
 | 2026-12-10 | 루트 workspace(catalog strict, Turborepo, Biome 공유 설정, tsconfig 패키지) | 01 이전 |
 | 2026-12-10 | 하네스 작성, 기준선 측정([AUDIT.md](AUDIT.md)) | 루트 workspace |

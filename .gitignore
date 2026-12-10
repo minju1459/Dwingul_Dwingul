@@ -39,3 +39,6 @@ coverage/
 # Claude Code 개인 설정
 CLAUDE.local.md
 .claude/settings.local.json
+
+# Vitest 브라우저 모드 첨부 파일
+.vitest/

@@ -14,12 +14,14 @@ pnpm verify     # check + 옮긴 앱 전부 typecheck·lint·test·build (Turbor
 node scripts/check-architecture.mjs   # import 방향, 파일 500줄 상한만
 ```
 
-옮긴 앱은 `pnpm-workspace.yaml`의 `packages`에 들어 있다.
+옮긴 앱은 `pnpm-workspace.yaml`의 `packages`에 들어 있다. 앱 하나만 돌릴 때는 앱 폴더에서 `pnpm typecheck | lint | test | build`, 루트에서는 `pnpm --filter @dwingul/01-starter typecheck`.
 
-아직 옮기지 않은 Next 앱 (01~03, 05~08, npm)
+옮긴 Next 앱의 `pnpm test`는 단위 테스트와 화면 스크린샷 비교를 같이 돈다. 스크린샷은 설치된 Chrome을 쓴다. 기준 이미지가 없으면 만들고 실패하니 이미지를 보고 다시 돌린다.
+
+아직 옮기지 않은 Next 앱 (02, 03, 05~08, npm)
 
 ```bash
-cd projects/01-starter
+cd projects/02-the-button
 npm ci
 npx tsc --noEmit
 npm run lint
