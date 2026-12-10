@@ -4,6 +4,7 @@ packages:
   - projects/01-starter
   - projects/02-the-button
   - projects/03-rainy-songs
+  - projects/04-desktop-cat
 
 # 의존성 버전은 여기서만 정한다. 앱 package.json에는 "catalog:"만 쓴다.
 catalogMode: strict
@@ -14,6 +15,8 @@ catalog:
   react: 19.3.1
   react-dom: 19.3.1
   98.css: 0.1.21
+  # 04는 Electron 32에 머문다. 올리면 macOS에서 실행 확인이 필요하다
+  electron: 32.3.3
   # 빌드·도구
   "@biomejs/biome": 2.6.10
   "@types/node": 22.20.7
@@ -35,4 +38,5 @@ onlyBuiltDependencies:
   - esbuild
   - workerd
   - sharp
+  - electron
   - "@tailwindcss/oxide"

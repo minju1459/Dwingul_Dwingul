@@ -1,0 +1,15 @@
+{
+  "extends": "@dwingul/tsconfig/base.json",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "jsx": "preserve",
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist",
+    "types": ["node"],
+    // renderer.ts는 import가 없는 일반 스크립트로 나와야 한다. 모듈로 나오면 exports 때문에 창에서 멈춘다
+    "moduleDetection": "auto"
+  },
+  "include": ["src/**/*.ts"]
+}

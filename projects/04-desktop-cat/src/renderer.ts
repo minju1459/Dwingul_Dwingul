@@ -1,59 +1,67 @@
-const cat = document.getElementById("cat");
+const catEl = document.getElementById("cat");
+if (!catEl) throw new Error("#cat 요소가 없어요");
+const cat: HTMLElement = catEl;
 
 const TARGET_HEIGHT = 100; // 화면에서 고양이 키 (px)
 const WALK_SPEED = 0.9;
 const IDLE_DURATION_MS = 3000;
 const BLINK_DURATION_MS = 160;
-const WALK_BLINK_INTERVAL = [2500, 5500];
-const IDLE_BLINK_INTERVAL = [1500, 3500];
+const WALK_BLINK_INTERVAL: [number, number] = [2500, 5500];
+const IDLE_BLINK_INTERVAL: [number, number] = [1500, 3500];
 
-// === Dock 위치 — main.js에서 query로 전달 ===
+// === Dock 위치 — main.ts에서 query로 전달 ===
 const urlParams = new URLSearchParams(window.location.search);
 const dockTop = parseFloat(urlParams.get("dockTop") || "0") || 0;
 
 let x = window.innerWidth * 0.5;
 let direction = Math.random() < 0.5 ? -1 : 1;
-let mode = "walk";
+type Mode = "walk" | "idle";
+type SpriteKey = "walk" | "idle" | "blink";
+
+let mode: Mode = "walk";
 let nextDecisionAt = performance.now() + rand(4000, 9000);
 let idleUntil = 0;
 let nextBlinkAt = performance.now() + rand(...WALK_BLINK_INTERVAL);
 let blinkClearAt = 0;
 let blinking = false;
 
-const sprites = { walk: null, idle: null, blink: null };
+const sprites: Record<SpriteKey, string | null> = { walk: null, idle: null, blink: null };
 let catDisplayW = TARGET_HEIGHT;
 let catDisplayH = TARGET_HEIGHT;
 
-function rand(min, max) {
+function rand(min: number, max: number) {
   return min + Math.random() * (max - min);
 }
 
 // PNG가 알파 없이 체커 미리보기(흰색 + 회색)를 픽셀로 그대로 가지고 있는 경우 대비.
 // 가장자리부터 flood fill로 연결된 배경 영역만 투명화 — 고양이 흰 배·발은 보호됨.
-function stripCheckerAndCrop(img) {
+function stripCheckerAndCrop(img: HTMLImageElement) {
   const w = img.naturalWidth;
   const h = img.naturalHeight;
   const c = document.createElement("canvas");
   c.width = w;
   c.height = h;
   const ctx = c.getContext("2d");
+  if (!ctx) throw new Error("2d 컨텍스트를 만들 수 없어요");
   ctx.drawImage(img, 0, 0);
   const imageData = ctx.getImageData(0, 0, w, h);
   const data = imageData.data;
 
   // 배경 픽셀 판정: 그레이스케일(R=G=B 근사) + 밝기 195~255
-  const isBgPixel = (i) => {
-    const r = data[i], g = data[i + 1], b = data[i + 2];
+  const isBgPixel = (i: number) => {
+    const r = data[i],
+      g = data[i + 1],
+      b = data[i + 2];
     if (Math.abs(r - g) > 14 || Math.abs(g - b) > 14) return false;
     const lum = (r + g + b) / 3;
     return lum >= 195;
   };
 
   const visited = new Uint8Array(w * h);
-  const stack = [];
+  const stack: number[] = [];
 
   // 4개 모서리 + 가장자리 line들을 seed로 (배경은 가장자리에서 시작)
-  const seed = (x, y) => {
+  const seed = (x: number, y: number) => {
     const p = y * w + x;
     if (!visited[p]) stack.push(p);
   };
@@ -68,7 +76,7 @@ function stripCheckerAndCrop(img) {
 
   // DFS flood fill
   while (stack.length > 0) {
-    const p = stack.pop();
+    const p = stack.pop() as number;
     if (visited[p]) continue;
     visited[p] = 1;
     const di = p * 4;
@@ -85,7 +93,10 @@ function stripCheckerAndCrop(img) {
   ctx.putImageData(imageData, 0, 0);
 
   // bounding box (불투명만)
-  let minX = w, minY = h, maxX = 0, maxY = 0;
+  let minX = w,
+    minY = h,
+    maxX = 0,
+    maxY = 0;
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 4;
@@ -102,8 +113,8 @@ function stripCheckerAndCrop(img) {
   return { canvas: c, bbox: { x: minX, y: minY, w: cw, h: ch } };
 }
 
-function loadImage(url) {
-  return new Promise((resolve, reject) => {
+function loadImage(url: string) {
+  return new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = reject;
@@ -126,19 +137,16 @@ async function loadAndAlign() {
   const maxW = Math.max(a.bbox.w, b.bbox.w, c.bbox.w);
   const maxH = Math.max(a.bbox.h, b.bbox.h, c.bbox.h);
 
-  function repack(src) {
+  function repack(src: ReturnType<typeof stripCheckerAndCrop>) {
     const out = document.createElement("canvas");
     out.width = maxW;
     out.height = maxH;
     const octx = out.getContext("2d");
+    if (!octx) throw new Error("2d 컨텍스트를 만들 수 없어요");
     // 가로 가운데, 세로 바닥 정렬
     const drawX = (maxW - src.bbox.w) / 2;
     const drawY = maxH - src.bbox.h;
-    octx.drawImage(
-      src.canvas,
-      src.bbox.x, src.bbox.y, src.bbox.w, src.bbox.h,
-      drawX, drawY, src.bbox.w, src.bbox.h
-    );
+    octx.drawImage(src.canvas, src.bbox.x, src.bbox.y, src.bbox.w, src.bbox.h, drawX, drawY, src.bbox.w, src.bbox.h);
     return out.toDataURL();
   }
 
@@ -151,21 +159,21 @@ async function loadAndAlign() {
   catDisplayH = TARGET_HEIGHT;
   catDisplayW = Math.round(TARGET_HEIGHT * ratio);
 
-  cat.style.width = catDisplayW + "px";
-  cat.style.height = catDisplayH + "px";
+  cat.style.width = `${catDisplayW}px`;
+  cat.style.height = `${catDisplayH}px`;
 
   // 고양이가 Dock 윗선 위에 발 딛고 서 있게 — bbox 바닥에 살짝 그림자/패딩이 있을 수
   // 있어서 -20 만큼 올림. 더 올리고 싶으면 GROUND_LIFT 키우면 됨.
   const GROUND_LIFT = 20;
   const groundY = dockTop - catDisplayH - GROUND_LIFT;
-  cat.style.top = groundY + "px";
+  cat.style.top = `${groundY}px`;
 
   setSpriteBg("walk");
   cat.classList.add("walking");
-  cat.style.left = x + "px";
+  cat.style.left = `${x}px`;
 }
 
-function setSpriteBg(key) {
+function setSpriteBg(key: SpriteKey) {
   if (sprites[key]) cat.style.backgroundImage = `url(${sprites[key]})`;
 }
 
@@ -173,24 +181,20 @@ function updateFacing() {
   cat.classList.toggle("facing-left", direction < 0);
 }
 
-function applyMode(next) {
+function applyMode(next: Mode) {
   if (mode === next) return;
   mode = next;
   setSpriteBg(mode === "idle" ? "idle" : "walk");
   // 걷는 중일 때만 통통 흔들림 애니메이션
   cat.classList.toggle("walking", mode === "walk");
-  nextBlinkAt =
-    performance.now() +
-    rand(...(mode === "idle" ? IDLE_BLINK_INTERVAL : WALK_BLINK_INTERVAL));
+  nextBlinkAt = performance.now() + rand(...(mode === "idle" ? IDLE_BLINK_INTERVAL : WALK_BLINK_INTERVAL));
 }
 
-function triggerBlink(now) {
+function triggerBlink(now: number) {
   setSpriteBg("blink");
   blinking = true;
   blinkClearAt = now + BLINK_DURATION_MS;
-  nextBlinkAt =
-    now +
-    rand(...(mode === "idle" ? IDLE_BLINK_INTERVAL : WALK_BLINK_INTERVAL));
+  nextBlinkAt = now + rand(...(mode === "idle" ? IDLE_BLINK_INTERVAL : WALK_BLINK_INTERVAL));
 }
 
 function clearBlink() {
@@ -198,7 +202,7 @@ function clearBlink() {
   blinking = false;
 }
 
-function tick(now) {
+function tick(now: number) {
   if (mode === "walk") {
     x += direction * WALK_SPEED;
 
@@ -211,7 +215,7 @@ function tick(now) {
       direction = -1;
       updateFacing();
     }
-    cat.style.left = x + "px";
+    cat.style.left = `${x}px`;
 
     if (now > nextDecisionAt) {
       const r = Math.random();

@@ -10,7 +10,6 @@
       "!**/*.md",
       "!**/next-env.d.ts",
       "!**/__screenshots__",
-      "!projects/04-desktop-cat",
       "!projects/05-hogam-detector",
       "!projects/06-birthday-cake",
       "!projects/07-hanroro",

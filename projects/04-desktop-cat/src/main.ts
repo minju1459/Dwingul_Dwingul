@@ -1,9 +1,9 @@
-const { app, BrowserWindow, screen } = require("electron");
-const path = require("path");
+import path from "node:path";
+import { app, BrowserWindow, type Display, screen } from "electron";
 
-let win;
+let win: BrowserWindow | undefined;
 
-function computeDockArea(display) {
+function computeDockArea(display: Display) {
   const b = display.bounds;
   const w = display.workArea;
   // 화면 좌표 → 윈도우 로컬 좌표 (윈도우가 bounds 전체를 덮으므로 - b.x, b.y)
@@ -39,7 +39,7 @@ function createWindow() {
   win.setAlwaysOnTop(true, "screen-saver");
   win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
 
-  win.loadFile(path.join(__dirname, "index.html"), {
+  win.loadFile(path.join(__dirname, "..", "index.html"), {
     query: {
       dockTop: String(dockTop),
       dockHeight: String(dockHeight),
