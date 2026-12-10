@@ -5,6 +5,7 @@ packages:
   - projects/02-the-button
   - projects/03-rainy-songs
   - projects/04-desktop-cat
+  - projects/05-hogam-detector
 
 # 의존성 버전은 여기서만 정한다. 앱 package.json에는 "catalog:"만 쓴다.
 catalogMode: strict
@@ -17,6 +18,7 @@ catalog:
   98.css: 0.1.21
   # 04는 Electron 32에 머문다. 올리면 macOS에서 실행 확인이 필요하다
   electron: 32.3.3
+  openai: 7.72.0
   # 빌드·도구
   "@biomejs/biome": 2.6.10
   "@types/node": 22.20.7

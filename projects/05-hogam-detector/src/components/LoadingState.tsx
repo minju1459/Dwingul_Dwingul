@@ -9,8 +9,7 @@ export function LoadingState() {
   useEffect(() => {
     // 1초마다 다른 문구로 교체.
     const id = setInterval(() => {
-      const next =
-        LOADING_PHRASES[Math.floor(Math.random() * LOADING_PHRASES.length)];
+      const next = LOADING_PHRASES[Math.floor(Math.random() * LOADING_PHRASES.length)];
       setPhrase(next);
     }, 1100);
     return () => clearInterval(id);

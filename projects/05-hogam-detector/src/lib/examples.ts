@@ -27,11 +27,7 @@ const MOCK_RESULTS: DetectResult[] = [
   {
     verdict: "호감_아님",
     headline: "호감 아님.",
-    lines: [
-      "그냥 위생 관리해준 거임.",
-      "친구한테도 똑같이 함.",
-      "착각 ㄴㄴ.",
-    ],
+    lines: ["그냥 위생 관리해준 거임.", "친구한테도 똑같이 함.", "착각 ㄴㄴ."],
     hopeMeter: 14,
     realityMeter: 8,
     coldness: "AI 냉정도: 연애 세포 소멸 상태",
@@ -52,11 +48,7 @@ const MOCK_RESULTS: DetectResult[] = [
   {
     verdict: "애매",
     headline: "애매.",
-    lines: [
-      "데이터 부족.",
-      "걔가 모두한테 친절한 타입인지부터 보셈.",
-      "혼자 의미부여 금지.",
-    ],
+    lines: ["데이터 부족.", "걔가 모두한테 친절한 타입인지부터 보셈.", "혼자 의미부여 금지."],
     hopeMeter: 41,
     realityMeter: 27,
     coldness: "AI 냉정도: 살짝 식은 아메리카노",
@@ -64,11 +56,7 @@ const MOCK_RESULTS: DetectResult[] = [
   {
     verdict: "애매",
     headline: "썸 같긴 한데.",
-    lines: [
-      "근데 너만 그렇게 느낄 확률 높음.",
-      "직접 물어보는 게 빠름.",
-      "괜히 시간 낭비 ㄴㄴ.",
-    ],
+    lines: ["근데 너만 그렇게 느낄 확률 높음.", "직접 물어보는 게 빠름.", "괜히 시간 낭비 ㄴㄴ."],
     hopeMeter: 49,
     realityMeter: 30,
     coldness: "AI 냉정도: 미온수",
@@ -76,11 +64,7 @@ const MOCK_RESULTS: DetectResult[] = [
   {
     verdict: "어쩌면_호감",
     headline: "어쩌면.",
-    lines: [
-      "이번 건 좀 의외임.",
-      "근데 한 번 가지고 결론 내지 마라.",
-      "다음에도 그러면 그때 설레라.",
-    ],
+    lines: ["이번 건 좀 의외임.", "근데 한 번 가지고 결론 내지 마라.", "다음에도 그러면 그때 설레라."],
     hopeMeter: 63,
     realityMeter: 38,
     coldness: "AI 냉정도: 살짝 데워진 정도",

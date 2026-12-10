@@ -9,6 +9,4 @@ export type DetectResult = {
   coldness: string;
 };
 
-export type DetectResponse =
-  | { ok: true; data: DetectResult; source: "openai" | "mock" }
-  | { ok: false; error: string };
+export type DetectResponse = { ok: true; data: DetectResult; source: "openai" | "mock" } | { ok: false; error: string };

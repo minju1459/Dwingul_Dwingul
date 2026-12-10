@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
-import { SYSTEM_PROMPT, buildUserPrompt } from "@/lib/prompts";
 import { pickMock } from "@/lib/examples";
+import { buildUserPrompt, SYSTEM_PROMPT } from "@/lib/prompts";
 import type { DetectResponse, DetectResult, Verdict } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -19,14 +19,10 @@ function normalize(raw: unknown): DetectResult | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
 
-  const verdict = VERDICTS.includes(r.verdict as Verdict)
-    ? (r.verdict as Verdict)
-    : "호감_아님";
+  const verdict = VERDICTS.includes(r.verdict as Verdict) ? (r.verdict as Verdict) : "호감_아님";
 
   const headline =
-    typeof r.headline === "string" && r.headline.trim().length
-      ? r.headline.trim().slice(0, 40)
-      : "호감 아님.";
+    typeof r.headline === "string" && r.headline.trim().length ? r.headline.trim().slice(0, 40) : "호감 아님.";
 
   const linesRaw = Array.isArray(r.lines) ? r.lines : [];
   const lines = linesRaw
@@ -44,9 +40,7 @@ function normalize(raw: unknown): DetectResult | null {
     hopeMeter: clamp(r.hopeMeter, 0, 100, 70),
     realityMeter: clamp(r.realityMeter, 0, 100, 18),
     coldness:
-      typeof r.coldness === "string" && r.coldness.trim().length
-        ? r.coldness.trim().slice(0, 60)
-        : "AI 냉정도: 미온수",
+      typeof r.coldness === "string" && r.coldness.trim().length ? r.coldness.trim().slice(0, 60) : "AI 냉정도: 미온수",
   };
 }
 
@@ -75,10 +69,7 @@ export async function POST(request: Request): Promise<NextResponse<DetectRespons
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json(
-      { ok: false, error: "본문 파싱 실패" },
-      { status: 400 },
-    );
+    return NextResponse.json({ ok: false, error: "본문 파싱 실패" }, { status: 400 });
   }
 
   const situation =
@@ -87,16 +78,10 @@ export async function POST(request: Request): Promise<NextResponse<DetectRespons
       : "";
 
   if (!situation) {
-    return NextResponse.json(
-      { ok: false, error: "상황을 입력해줘." },
-      { status: 400 },
-    );
+    return NextResponse.json({ ok: false, error: "상황을 입력해줘." }, { status: 400 });
   }
   if (situation.length > MAX_INPUT_LEN) {
-    return NextResponse.json(
-      { ok: false, error: `너무 길어. ${MAX_INPUT_LEN}자 이내로.` },
-      { status: 400 },
-    );
+    return NextResponse.json({ ok: false, error: `너무 길어. ${MAX_INPUT_LEN}자 이내로.` }, { status: 400 });
   }
 
   const apiKey = process.env.GOOGLE_API_KEY;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { DetectResult } from "@/lib/types";
 import { Meter } from "./Meter";
 
@@ -17,42 +17,30 @@ const VERDICT_LABEL: Record<DetectResult["verdict"], string> = {
 };
 
 const VERDICT_TONE: Record<DetectResult["verdict"], string> = {
-  호감_아님:
-    "bg-[var(--accent-soft)] text-[var(--accent)] border-[color:var(--accent)]/30",
+  호감_아님: "bg-[var(--accent-soft)] text-[var(--accent)] border-[color:var(--accent)]/30",
   애매: "bg-yellow-500/10 text-yellow-300 border-yellow-500/30",
   어쩌면_호감: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30",
 };
 
-function buildShareText(
-  situation: string,
-  result: DetectResult,
-  url: string,
-) {
+function buildShareText(situation: string, result: DetectResult, url: string) {
   const meters = `희망회로 ${result.hopeMeter}% / 현실가능성 ${result.realityMeter}%`;
-  const lines = [
-    "🧊 LoveSignal",
-    `상황: ${situation}`,
-    "",
-    result.headline,
-    ...result.lines,
-    "",
-    meters,
-  ];
+  const lines = ["🧊 LoveSignal", `상황: ${situation}`, "", result.headline, ...result.lines, "", meters];
   if (url) {
     lines.push("", `👉 ${url}`);
   }
   return lines.join("\n");
 }
 
+// origin은 페이지가 살아 있는 동안 바뀌지 않으니 구독할 게 없다.
+const subscribeNothing = () => () => {};
+const getOrigin = () => window.location.origin;
+const getServerOrigin = () => "";
+
 export function ResultCard({ situation, result, onReset }: Props) {
   const [copied, setCopied] = useState(false);
   const [shareMsg, setShareMsg] = useState<string | null>(null);
-  // SSR 단계에선 window 없음. mount 후 한 번만 origin 확보.
-  const [pageUrl, setPageUrl] = useState("");
-
-  useEffect(() => {
-    setPageUrl(window.location.origin);
-  }, []);
+  // 서버 렌더에선 window가 없어서 빈 문자열, 브라우저에선 origin.
+  const pageUrl = useSyncExternalStore(subscribeNothing, getOrigin, getServerOrigin);
 
   const shareText = buildShareText(situation, result, pageUrl);
 
@@ -100,15 +88,10 @@ export function ResultCard({ situation, result, onReset }: Props) {
       </div>
 
       <div>
-        <h2 className="text-[22px] font-bold leading-tight tracking-tight text-[var(--ink)]">
-          {result.headline}
-        </h2>
+        <h2 className="text-[22px] font-bold leading-tight tracking-tight text-[var(--ink)]">{result.headline}</h2>
         <ul className="mt-3 flex flex-col gap-1.5">
           {result.lines.map((line, idx) => (
-            <li
-              key={idx}
-              className="text-[15px] leading-relaxed text-[var(--ink)]"
-            >
+            <li key={idx} className="text-[15px] leading-relaxed text-[var(--ink)]">
               {line}
             </li>
           ))}
@@ -137,11 +120,7 @@ export function ResultCard({ situation, result, onReset }: Props) {
         </button>
       </div>
 
-      {shareMsg && (
-        <p className="-mt-2 text-center text-[12px] text-[var(--ink-soft)]">
-          {shareMsg}
-        </p>
-      )}
+      {shareMsg && <p className="-mt-2 text-center text-[12px] text-[var(--ink-soft)]">{shareMsg}</p>}
 
       <button
         type="button"

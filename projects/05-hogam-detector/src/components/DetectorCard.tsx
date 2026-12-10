@@ -37,8 +37,7 @@ export function DetectorCard() {
       }
       setResult(data.data);
     } catch (err) {
-      const msg =
-        err instanceof Error ? err.message : "알 수 없는 에러. 잠시 후 다시.";
+      const msg = err instanceof Error ? err.message : "알 수 없는 에러. 잠시 후 다시.";
       setError(msg);
     } finally {
       setLoading(false);
@@ -61,13 +60,7 @@ export function DetectorCard() {
   }
 
   if (result) {
-    return (
-      <ResultCard
-        situation={submitted}
-        result={result}
-        onReset={handleReset}
-      />
-    );
+    return <ResultCard situation={submitted} result={result} onReset={handleReset} />;
   }
 
   return (
@@ -75,10 +68,7 @@ export function DetectorCard() {
       onSubmit={handleSubmit}
       className="flex flex-col gap-4 rounded-2xl border border-[var(--line)] bg-[var(--bg-card)] p-5 shadow-[0_1px_2px_rgba(0,0,0,0.4),0_8px_24px_-12px_rgba(0,0,0,0.6)] sm:p-6"
     >
-      <label
-        htmlFor="situation"
-        className="text-[13px] font-semibold tracking-tight text-[var(--ink-soft)]"
-      >
+      <label htmlFor="situation" className="text-[13px] font-semibold tracking-tight text-[var(--ink-soft)]">
         그 사람이 오늘 너한테 한 행동
       </label>
       <textarea
@@ -97,9 +87,7 @@ export function DetectorCard() {
       </div>
 
       {error && (
-        <p className="rounded-lg bg-[var(--accent-soft)] px-3 py-2 text-[13px] text-[var(--accent)]">
-          {error}
-        </p>
+        <p className="rounded-lg bg-[var(--accent-soft)] px-3 py-2 text-[13px] text-[var(--accent)]">{error}</p>
       )}
 
       <button
