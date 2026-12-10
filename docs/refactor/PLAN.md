@@ -26,9 +26,9 @@
 - [x] 3-03 비 오는 날의 메모 (+ packages/canvas)
 - [x] 3-04 나고먐미인데 (TS 전환만)
 - [x] 3-05 호감판독기
-- [ ] 3-06 생일 축하해 (+ packages/audio)
+- [x] 3-06 생일 축하해 (packages/canvas 사용)
 - [ ] 3-07 한로로 Universe
-- [ ] 3-08 WAKPPU (packages/audio, canvas 사용)
+- [ ] 3-08 WAKPPU (+ packages/audio, canvas 사용)
 - [ ] 3-09 눈덩이 마을 (packages/audio 사용, catalog 편입)
 - [ ] 4. README 정리
 
@@ -44,6 +44,7 @@
 | 2026-12-10 | Biome는 마크다운을 포맷하지 않는다(`!**/*.md`) | 한글 표 정렬이 깨진다 |
 | 2026-12-10 | FSD는 app / features / shared 세 층만 | 한 화면짜리 앱이라 층이 더 있으면 빈 폴더만 늘어난다 |
 | 2026-12-10 | 04는 TS 전환과 타입체크까지만 | macOS 전용이라 여기서 실행 확인을 못 한다 |
+| 2026-12-10 | `packages/audio`는 06이 아니라 08에서 만든다 | 06은 마이크 분석용 AudioContext만 쓴다. unlock·마스터 게인·노이즈 버퍼가 실제로 겹치는 건 08과 09다 |
 
 ## 진행 기록
 
@@ -51,6 +52,7 @@
 
 | 날짜 | 한 일 | 다음 |
 |---|---|---|
+| 2026-12-10 | 06 이전. 렌더 중 ref 쓰기(phaseRef)를 없앰. 촛불·색종이 캔버스는 `packages/canvas`. 브라우저 테스트에서 next/image가 `process.env`를 읽어서 browser 프로젝트에만 `define` | 07 이전 |
 | 2026-12-10 | 05 이전. effect 안 setState를 `useSyncExternalStore`로. openai SDK 7로 올림(키 없는 mock 경로만 확인, 실제 Gemini 호출은 못 돌림). Compiler 규칙은 임시 ESLint(react-hooks)로 0건 확인 | 06 이전 |
 | 2026-12-10 | 04 TS 전환. renderer는 일반 스크립트로 나오게 `moduleDetection: auto`(TS 7 기본값이면 `exports`가 붙어 멈춘다). 리눅스 xvfb에서 고양이가 걷는 것까지 확인 | 05 이전 |
 | 2026-12-10 | 03 이전. 빗방울 캔버스의 DPR 맞춤·rAF 루프를 `packages/canvas`로 뺌. 곡 섞기는 `drawNextSong`으로 떼어 단위 테스트 | 04 이전 |

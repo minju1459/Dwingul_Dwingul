@@ -18,10 +18,10 @@ node scripts/check-architecture.mjs   # import 방향, 파일 500줄 상한만
 
 옮긴 Next 앱의 `pnpm test`는 단위 테스트와 화면 스크린샷 비교를 같이 돈다. 스크린샷은 설치된 Chrome을 쓴다. 기준 이미지가 없으면 만들고 실패하니 이미지를 보고 다시 돌린다.
 
-아직 옮기지 않은 Next 앱 (06~08, npm)
+아직 옮기지 않은 Next 앱 (07, 08, npm)
 
 ```bash
-cd projects/06-birthday-cake
+cd projects/07-hanroro
 npm ci
 npx tsc --noEmit
 npm run lint
@@ -54,7 +54,7 @@ pnpm build && timeout 8 xvfb-run -a pnpm exec electron . --no-sandbox   # 리눅
 ## 함정
 
 - Next 16은 학습 데이터와 API가 다르다. 쓰기 전에 그 앱의 `node_modules/next/dist/docs/`를 본다.
-- 06, 08에는 React Compiler 규칙 위반(렌더 중 ref 접근, effect 안 setState)이 있다. 목록은 `docs/refactor/AUDIT.md`. ESLint를 지우면 이 검사가 사라지니 이전할 때 먼저 고친다.
+- 08에는 React Compiler 규칙 위반(렌더 중 ref 접근, effect 안 setState)이 있다. 목록은 `docs/refactor/AUDIT.md`. ESLint를 지우면 이 검사가 사라지니 이전할 때 먼저 고친다.
 - 05는 `openai` SDK로 Gemini를 부른다. 키가 없으면 mock으로 답하는 게 정상이다. `.env.local`은 읽지 않는다.
 - 03은 `public/sounds/rain.mp3`를 읽는데 파일이 레포에 없다. 고치기 전에 물어본다.
 - 06 케이크 이미지는 `public/cake_base.png`(밑줄)다. 촛불 좌표 `src/features/cake/model/candleConfig.ts`가 이 이미지에 맞춰져 있다.
