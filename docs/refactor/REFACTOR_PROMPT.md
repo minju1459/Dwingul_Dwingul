@@ -21,6 +21,7 @@
 - [ ] ESLint 설정과 의존성이 없고, `pnpm lint`(Biome)가 통과한다
 - [ ] `pnpm typecheck`가 통과한다 (strict 유지)
 - [ ] `pnpm test`가 통과한다. 순수 로직 테스트가 1개 이상 있다
+- [ ] Compiler 위반을 고치느라 바꾼 훅·상태 로직에는 동작 테스트가 있다(`renderHook` + 가짜 타이머 등). 02 리뷰에서 빠졌던 항목
 - [ ] 첫 화면 시각 회귀 테스트(Vitest Browser Mode, `toMatchScreenshot`)가 있고 통과한다
 - [ ] `pnpm build`가 통과한다
 - [ ] `next.config.ts`에 `reactCompiler: true`가 있고, AUDIT의 Compiler 규칙 위반이 고쳐졌다
