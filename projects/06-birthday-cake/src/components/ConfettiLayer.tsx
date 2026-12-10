@@ -2,11 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import {
+  type ConfettiPiece,
   spawnConfettiBurst,
   spawnConfettiCannon,
   spawnConfettiRainStep,
   updateAndDrawConfetti,
-  type ConfettiPiece,
 } from "@/lib/confetti";
 
 export type ConfettiHandle = {
@@ -33,21 +33,21 @@ export default function ConfettiLayer({ handleRef }: Props) {
     let lastTs = performance.now();
     let rainAccum = 0;
 
-    function resize() {
+    const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas!.width = Math.floor(window.innerWidth * dpr);
-      canvas!.height = Math.floor(window.innerHeight * dpr);
-      canvas!.style.width = `${window.innerWidth}px`;
-      canvas!.style.height = `${window.innerHeight}px`;
-      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
     resize();
     window.addEventListener("resize", resize);
 
-    function frame(ts: number) {
+    const frame = (ts: number) => {
       const dt = Math.min(ts - lastTs, 50);
       lastTs = ts;
-      ctx!.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
       // 지속 rain — celebration 진입 후 약 5초간
       if (ts < rainUntilRef.current) {
@@ -61,9 +61,9 @@ export default function ConfettiLayer({ handleRef }: Props) {
         rainAccum = 0;
       }
 
-      updateAndDrawConfetti(ctx!, piecesRef.current, dt);
+      updateAndDrawConfetti(ctx, piecesRef.current, dt);
       rafId = requestAnimationFrame(frame);
-    }
+    };
     rafId = requestAnimationFrame(frame);
 
     return () => {
@@ -78,12 +78,7 @@ export default function ConfettiLayer({ handleRef }: Props) {
         spawnConfettiBurst(piecesRef.current, x, y, count, 0.9);
       },
       cannon: () => {
-        spawnConfettiCannon(
-          piecesRef.current,
-          window.innerWidth,
-          window.innerHeight,
-          360,
-        );
+        spawnConfettiCannon(piecesRef.current, window.innerWidth, window.innerHeight, 360);
         rainUntilRef.current = performance.now() + 5200;
       },
     };
@@ -92,11 +87,5 @@ export default function ConfettiLayer({ handleRef }: Props) {
     };
   }, [handleRef]);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-40"
-      aria-hidden
-    />
-  );
+  return <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none z-40" aria-hidden />;
 }

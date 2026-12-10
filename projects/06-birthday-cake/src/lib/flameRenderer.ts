@@ -39,7 +39,7 @@ export function setCandleState(candle: Candle, state: CandleState, now: number) 
   }
 }
 
-function spawnSmokeBurst(candle: Candle, now: number, count: number) {
+function spawnSmokeBurst(candle: Candle, _now: number, count: number) {
   for (let i = 0; i < count; i++) {
     const angle = (Math.random() - 0.5) * 0.6 - Math.PI / 2;
     const speed = 0.4 + Math.random() * 0.9;
@@ -114,13 +114,7 @@ export function drawCandle(rc: RenderContext, candle: Candle, now: number, dt: n
   ctx.restore();
 }
 
-function drawFlame(
-  ctx: CanvasRenderingContext2D,
-  candle: Candle,
-  now: number,
-  scale: number,
-  alpha: number,
-) {
+function drawFlame(ctx: CanvasRenderingContext2D, candle: Candle, now: number, scale: number, alpha: number) {
   // 미세 흔들림
   const t = now * 0.004 + candle.flameSeed;
   const swayX = Math.sin(t * 1.7) * 1.4 + Math.sin(t * 3.1) * 0.6;
@@ -131,7 +125,14 @@ function drawFlame(
   const flameW = 10 * scale;
 
   // 외곽 글로우
-  const glow = ctx.createRadialGradient(swayX, -flameH * 0.4 + flickerY, 0, swayX, -flameH * 0.4 + flickerY, flameH * 1.8);
+  const glow = ctx.createRadialGradient(
+    swayX,
+    -flameH * 0.4 + flickerY,
+    0,
+    swayX,
+    -flameH * 0.4 + flickerY,
+    flameH * 1.8,
+  );
   glow.addColorStop(0, `rgba(255, 200, 120, ${0.55 * alpha})`);
   glow.addColorStop(0.4, `rgba(255, 140, 70, ${0.22 * alpha})`);
   glow.addColorStop(1, `rgba(255, 120, 50, 0)`);
@@ -144,7 +145,14 @@ function drawFlame(
   ctx.beginPath();
   ctx.moveTo(swayX, -flameH + flickerY);
   ctx.bezierCurveTo(swayX + flameW * 1.1, -flameH * 0.55, swayX + flameW * 0.9, -flameH * 0.15, swayX, 2);
-  ctx.bezierCurveTo(swayX - flameW * 0.9, -flameH * 0.15, swayX - flameW * 1.1, -flameH * 0.55, swayX, -flameH + flickerY);
+  ctx.bezierCurveTo(
+    swayX - flameW * 0.9,
+    -flameH * 0.15,
+    swayX - flameW * 1.1,
+    -flameH * 0.55,
+    swayX,
+    -flameH + flickerY,
+  );
   const outerGrad = ctx.createLinearGradient(0, -flameH, 0, 2);
   outerGrad.addColorStop(0, `rgba(255, 240, 180, ${alpha})`);
   outerGrad.addColorStop(0.3, `rgba(255, 180, 90, ${0.95 * alpha})`);
@@ -159,14 +167,7 @@ function drawFlame(
   const innerH = flameH * 0.7;
   ctx.beginPath();
   ctx.moveTo(swayX * 0.6, -innerH + flickerY * 0.6);
-  ctx.bezierCurveTo(
-    swayX * 0.6 + innerW,
-    -innerH * 0.5,
-    swayX * 0.6 + innerW * 0.8,
-    -innerH * 0.1,
-    swayX * 0.6,
-    1,
-  );
+  ctx.bezierCurveTo(swayX * 0.6 + innerW, -innerH * 0.5, swayX * 0.6 + innerW * 0.8, -innerH * 0.1, swayX * 0.6, 1);
   ctx.bezierCurveTo(
     swayX * 0.6 - innerW * 0.8,
     -innerH * 0.1,

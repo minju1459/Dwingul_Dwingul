@@ -1,13 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import {
-  drawCandle,
-  makeCandle,
-  setCandleState,
-  type Candle,
-} from "@/lib/flameRenderer";
 import { CANDLE_ANCHORS } from "@/lib/candleConfig";
+import { type Candle, drawCandle, makeCandle, setCandleState } from "@/lib/flameRenderer";
 
 export type FlameCanvasHandle = {
   extinguishNext: () => boolean;
@@ -45,38 +40,38 @@ export default function FlameCanvas({ onAllOut, onCandleOut, handleRef }: Props)
     const now0 = performance.now();
     candlesRef.current = CANDLE_ANCHORS.map((a) => makeCandle(a, now0));
 
-    function resize() {
-      const parent = canvas!.parentElement;
+    const resize = () => {
+      const parent = canvas.parentElement;
       if (!parent) return;
       const rect = parent.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const headroom = Math.round(rect.height * HEAD_ROOM_RATIO);
       const totalW = rect.width;
       const totalH = rect.height + headroom;
-      canvas!.width = Math.floor(totalW * dpr);
-      canvas!.height = Math.floor(totalH * dpr);
-      canvas!.style.width = `${totalW}px`;
-      canvas!.style.height = `${totalH}px`;
-      canvas!.style.top = `-${headroom}px`;
-      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = Math.floor(totalW * dpr);
+      canvas.height = Math.floor(totalH * dpr);
+      canvas.style.width = `${totalW}px`;
+      canvas.style.height = `${totalH}px`;
+      canvas.style.top = `-${headroom}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cakeOriginYRef.current = headroom;
       cakeWidthRef.current = totalW;
       cakeHeightRef.current = rect.height;
-    }
+    };
 
     resize();
     const ro = new ResizeObserver(resize);
     if (canvas.parentElement) ro.observe(canvas.parentElement);
 
-    function frame(ts: number) {
+    const frame = (ts: number) => {
       const dt = Math.min(ts - lastTs, 50);
       lastTs = ts;
-      const totalW = canvas!.clientWidth;
-      const totalH = canvas!.clientHeight;
-      ctx!.clearRect(0, 0, totalW, totalH);
+      const totalW = canvas.clientWidth;
+      const totalH = canvas.clientHeight;
+      ctx.clearRect(0, 0, totalW, totalH);
 
       const rc = {
-        ctx: ctx!,
+        ctx: ctx,
         cakeOriginY: cakeOriginYRef.current,
         cakeWidth: cakeWidthRef.current,
         cakeHeight: cakeHeightRef.current,
@@ -85,15 +80,12 @@ export default function FlameCanvas({ onAllOut, onCandleOut, handleRef }: Props)
         drawCandle(rc, c, ts, dt);
       }
 
-      if (
-        !allOutFiredRef.current &&
-        candlesRef.current.every((c) => c.state === "out")
-      ) {
+      if (!allOutFiredRef.current && candlesRef.current.every((c) => c.state === "out")) {
         allOutFiredRef.current = true;
         onAllOut?.();
       }
       rafId = requestAnimationFrame(frame);
-    }
+    };
     rafId = requestAnimationFrame(frame);
 
     return () => {
@@ -133,11 +125,5 @@ export default function FlameCanvas({ onAllOut, onCandleOut, handleRef }: Props)
     };
   }, [handleRef, onCandleOut]);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute left-0 right-0 pointer-events-none"
-      aria-hidden
-    />
-  );
+  return <canvas ref={canvasRef} className="absolute left-0 right-0 pointer-events-none" aria-hidden />;
 }

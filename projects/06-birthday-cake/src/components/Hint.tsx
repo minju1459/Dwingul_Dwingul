@@ -10,13 +10,7 @@ type Props = {
   onStartListening: () => void;
 };
 
-export default function Hint({
-  phase,
-  litCount,
-  totalCandles,
-  micState,
-  onStartListening,
-}: Props) {
+export default function Hint({ phase, litCount, totalCandles, micState, onStartListening }: Props) {
   if (phase === "celebrating") return null;
 
   if (phase === "intro") {
@@ -26,6 +20,7 @@ export default function Hint({
           박수를 치면 촛불이 하나씩 꺼져요
         </p>
         <button
+          type="button"
           onClick={onStartListening}
           className="px-7 py-3 rounded-full bg-white text-black text-[15px] font-medium tracking-tight hover:scale-[1.02] active:scale-[0.98] transition-transform fade-up"
           style={{ animationDelay: "0.15s" }}
@@ -57,8 +52,7 @@ export default function Hint({
             key={i}
             className="block w-2 h-2 rounded-full transition-colors duration-300"
             style={{
-              background:
-                i < blownCount ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.2)",
+              background: i < blownCount ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.2)",
             }}
           />
         ))}

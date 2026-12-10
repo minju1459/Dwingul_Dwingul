@@ -1,14 +1,14 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { CANDLE_ANCHORS } from "@/lib/candleConfig";
+import { useClapDetection } from "@/lib/useClapDetection";
 import CakeStage from "./CakeStage";
-import Hint from "./Hint";
 import Celebration from "./Celebration";
-import ReplayButton from "./ReplayButton";
 import ConfettiLayer, { type ConfettiHandle } from "./ConfettiLayer";
 import type { FlameCanvasHandle } from "./FlameCanvas";
-import { useClapDetection } from "@/lib/useClapDetection";
-import { CANDLE_ANCHORS } from "@/lib/candleConfig";
+import Hint from "./Hint";
+import ReplayButton from "./ReplayButton";
 
 type Phase = "intro" | "listening" | "celebrating";
 
@@ -19,15 +19,13 @@ export default function BirthdayScene() {
 
   const flameHandle = useRef<FlameCanvasHandle | null>(null);
   const confettiHandle = useRef<ConfettiHandle | null>(null);
-  const phaseRef = useRef<Phase>("intro");
-  phaseRef.current = phase;
 
   const handleClap = useCallback(() => {
-    if (phaseRef.current !== "listening") return;
+    if (phase !== "listening") return;
     const ok = flameHandle.current?.extinguishNext();
     if (!ok) return;
     setLitCount(flameHandle.current?.litCount() ?? 0);
-  }, []);
+  }, [phase]);
 
   const { micState, start, stop } = useClapDetection({ onClap: handleClap });
 
@@ -56,15 +54,11 @@ export default function BirthdayScene() {
   }, []);
 
   const handleSurfaceTap = useCallback(() => {
-    if (phaseRef.current !== "listening") return;
-    if (
-      micState === "denied" ||
-      micState === "unsupported" ||
-      micState === "idle"
-    ) {
+    if (phase !== "listening") return;
+    if (micState === "denied" || micState === "unsupported" || micState === "idle") {
       handleClap();
     }
-  }, [micState, handleClap]);
+  }, [phase, micState, handleClap]);
 
   return (
     <main
@@ -74,11 +68,7 @@ export default function BirthdayScene() {
     >
       <div className={`scene-bg ${dimmed ? "dimmed" : ""}`} />
       <div className="relative w-full h-full flex items-center justify-center px-4 sm:px-8 z-10">
-        <CakeStage
-          handleRef={flameHandle}
-          onAllOut={handleAllOut}
-          onCandleOut={handleCandleOut}
-        />
+        <CakeStage handleRef={flameHandle} onAllOut={handleAllOut} onCandleOut={handleCandleOut} />
       </div>
       <Hint
         phase={phase}

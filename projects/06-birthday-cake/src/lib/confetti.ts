@@ -38,13 +38,7 @@ function pickShape(): ConfettiPiece["shape"] {
   return "star";
 }
 
-export function spawnConfettiBurst(
-  pieces: ConfettiPiece[],
-  originX: number,
-  originY: number,
-  count = 30,
-  power = 1,
-) {
+export function spawnConfettiBurst(pieces: ConfettiPiece[], originX: number, originY: number, count = 30, power = 1) {
   for (let i = 0; i < count; i++) {
     const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.6;
     const speed = (3 + Math.random() * 5) * power;
@@ -65,12 +59,7 @@ export function spawnConfettiBurst(
   }
 }
 
-export function spawnConfettiCannon(
-  pieces: ConfettiPiece[],
-  width: number,
-  height: number,
-  count = 320,
-) {
+export function spawnConfettiCannon(pieces: ConfettiPiece[], width: number, height: number, count = 320) {
   // 양옆 cannon
   const sideCount = Math.floor(count * 0.55);
   for (let i = 0; i < sideCount; i++) {
@@ -117,11 +106,7 @@ export function spawnConfettiCannon(
 }
 
 // 지속적으로 위에서 떨어지는 confetti rain (celebration 동안 계속 호출)
-export function spawnConfettiRainStep(
-  pieces: ConfettiPiece[],
-  width: number,
-  count = 8,
-) {
+export function spawnConfettiRainStep(pieces: ConfettiPiece[], width: number, count = 8) {
   for (let i = 0; i < count; i++) {
     pieces.push({
       x: Math.random() * width,
@@ -154,11 +139,7 @@ function drawStar(ctx: CanvasRenderingContext2D, r: number) {
   ctx.fill();
 }
 
-export function updateAndDrawConfetti(
-  ctx: CanvasRenderingContext2D,
-  pieces: ConfettiPiece[],
-  dt: number,
-) {
+export function updateAndDrawConfetti(ctx: CanvasRenderingContext2D, pieces: ConfettiPiece[], dt: number) {
   const dts = dt / 16.67;
   for (let i = pieces.length - 1; i >= 0; i--) {
     const p = pieces[i];
@@ -176,10 +157,7 @@ export function updateAndDrawConfetti(
     }
     const fade = lifeRatio > 0.75 ? 1 - (lifeRatio - 0.75) / 0.25 : 1;
     // twinkle: 별/스트립은 살짝 깜빡임
-    const shimmer =
-      p.shape === "star" || p.shape === "strip"
-        ? 0.7 + 0.3 * Math.sin(p.twinkle)
-        : 1;
+    const shimmer = p.shape === "star" || p.shape === "strip" ? 0.7 + 0.3 * Math.sin(p.twinkle) : 1;
     const alpha = fade * shimmer;
     ctx.save();
     ctx.translate(p.x, p.y);

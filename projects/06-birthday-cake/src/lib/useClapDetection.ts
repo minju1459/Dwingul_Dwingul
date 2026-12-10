@@ -2,12 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type MicState =
-  | "idle"
-  | "requesting"
-  | "listening"
-  | "denied"
-  | "unsupported";
+export type MicState = "idle" | "requesting" | "listening" | "denied" | "unsupported";
 
 type Options = {
   onClap: () => void;
@@ -22,11 +17,7 @@ type Options = {
  * - debounce 로 한 박수가 여러 번 트리거되지 않게 함
  * - 권한 거부 / 미지원 환경에서는 상태로 노출, 상위에서 탭 fallback 처리
  */
-export function useClapDetection({
-  onClap,
-  threshold = 0.18,
-  debounceMs = 250,
-}: Options) {
+export function useClapDetection({ onClap, threshold = 0.18, debounceMs = 250 }: Options) {
   const [micState, setMicState] = useState<MicState>("idle");
   const audioCtxRef = useRef<AudioContext | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -42,7 +33,7 @@ export function useClapDetection({
 
   const stop = useCallback(() => {
     cancelAnimationFrame(rafRef.current);
-    streamRef.current?.getTracks().forEach((t) => t.stop());
+    for (const t of streamRef.current?.getTracks() ?? []) t.stop();
     streamRef.current = null;
     if (audioCtxRef.current && audioCtxRef.current.state !== "closed") {
       audioCtxRef.current.close().catch(() => {});
@@ -54,7 +45,7 @@ export function useClapDetection({
   const start = useCallback(async () => {
     if (typeof window === "undefined") return;
     const md = navigator.mediaDevices;
-    if (!md || !md.getUserMedia || typeof window.AudioContext === "undefined") {
+    if (!md?.getUserMedia || typeof window.AudioContext === "undefined") {
       setMicState("unsupported");
       return;
     }
@@ -88,11 +79,7 @@ export function useClapDetection({
         const rms = Math.sqrt(sum / buf.length);
         const attack = rms - prevRmsRef.current;
         const now = performance.now();
-        if (
-          rms > threshold &&
-          attack > threshold * 0.55 &&
-          now - lastClapAtRef.current > debounceMs
-        ) {
+        if (rms > threshold && attack > threshold * 0.55 && now - lastClapAtRef.current > debounceMs) {
           lastClapAtRef.current = now;
           onClapRef.current();
         }
