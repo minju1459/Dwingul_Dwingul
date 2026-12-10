@@ -14,8 +14,6 @@
 쓸모보다는 **눌러보고 싶은 것**, 한 번 들어왔다가 괜히 오래 머무는 것을 만들어요.
 기획·디자인·개발 모두 AI랑 같이 해요.
 
-모든 프로젝트는 `projects/` 아래에 따로따로 들어 있고, 각자 실행하고 배포해요.
-
 <br />
 
 ## 프로젝트
@@ -72,7 +70,7 @@
 <a href="projects/08-wakppu/"><img src="docs/screens/08.webp" width="200" alt="왁뿌" /></a>
 <h3>08 · WAKPPU</h3>
 꾹 누르면 오도독 부서지는<br/>ASMR 왁뿌.<br/>색 조합도 직접 만들어요.
-<br/><br/><code>WEB</code> <code>Canvas 2D</code> <code>Web Audio</code>
+<br/><br/><code>WEB</code> <code>Next.js</code> <code>Canvas 2D</code>
 </td>
 <td align="center" valign="top">
 <a href="projects/09-snowball-village/"><img src="docs/screens/09.webp" width="200" alt="눈덩이 마을" /></a>
@@ -86,51 +84,65 @@
 
 <br />
 
-## 한눈에 보기
+## 레포 구조
 
-| # | 이름 | 어디서 | 만든 재료 |
-|:-:|---|:-:|---|
-| 01 | [모르는 편지](projects/01-starter/) | 웹 | Next.js · TypeScript |
-| 02 | [안자는 사람](projects/02-the-button/) | 웹 | Next.js · TypeScript |
-| 03 | [비 오는 날의 메모](projects/03-rainy-songs/) | 웹 | Next.js · Canvas · Web Audio |
-| 04 | [나고먐미인데](projects/04-desktop-cat/) | macOS 앱 | Electron |
-| 05 | [호감판독기](projects/05-hogam-detector/) | 웹 | Next.js · Gemini API |
-| 06 | [생일 축하해](projects/06-birthday-cake/) | 웹 | Next.js · 마이크 입력 · Web Audio |
-| 07 | [한로로 Universe](projects/07-hanroro/) | 웹 | Next.js · framer-motion |
-| 08 | [WAKPPU](projects/08-wakppu/) | 웹 | Next.js · Canvas 2D · Web Audio |
-| 09 | [눈덩이 마을](projects/09-snowball-village/) · [▶ 플레이](https://snowball-village.minju1459.workers.dev) | 웹 | React · Three.js · Cloudflare Durable Objects |
+pnpm workspace + Turborepo 모노레포예요. 앱은 서로 모르고, 겹치는 코드만 `packages/`로 모아요.
+
+```
+projects/NN-이름/     앱 9개. 번호는 만든 순서
+  └─ src/
+     ├─ app/          화면 조립 (라우트)
+     ├─ features/     기능 하나씩 (ui · model · lib)
+     └─ shared/       앱 안에서 같이 쓰는 것
+packages/
+  ├─ audio/           AudioContext 잠금 해제 · 마스터 볼륨 · 노이즈 버퍼 (08, 09)
+  ├─ canvas/          DPR 맞춤 · rAF 루프 (03, 06, 08)
+  ├─ biome-config/    린트·포맷 규칙 한 벌
+  └─ tsconfig/        strict TS 설정 한 벌
+```
+
+import는 `app → features → shared` 한 방향만 돼요. 문서로만 정하지 않고 `scripts/check-architecture.mjs`가 검사해요.
 
 <br />
 
-## 실행해 보기
+## 기술 스택
 
-각 폴더로 들어가서 그 프로젝트 방식대로 켜면 돼요.
+| | |
+|---|---|
+| 웹 앱 | Next.js 16.5 · React 19.3 + React Compiler 1.0 · Tailwind CSS v4 |
+| 3D · 실시간 (09) | Vite 8 · React Three Fiber · PartyServer (Cloudflare Durable Objects) |
+| 데스크톱 (04) | Electron 32 · TypeScript |
+| 도구 | pnpm 10 catalog(버전은 루트 한 곳에서만) · Turborepo · Biome 2 · TypeScript 7 strict |
+| 테스트 | Vitest 5 단위 테스트 + Browser Mode 스크린샷 비교 |
+
+<br />
+
+## 검증
 
 ```bash
-cd projects/05-hogam-detector
-npm install
-npm run dev        # http://localhost:3000
+pnpm install
+pnpm verify   # 구조 검사 · 문서 링크 · Biome → 앱 전부 typecheck · lint · test · build
 ```
 
-| 예외 | 방법 |
-|---|---|
-| 04 나고먐미인데 | `npm install` → `npm start` (맥에서만 돌아가요) |
-| 09 눈덩이 마을 | `pnpm i` → `pnpm dev` (탭 두 개 열면 같이 놀기 테스트) |
-
-자세한 건 각 프로젝트 README에 있어요.
+- 화면은 Vitest Browser Mode로 실제 Chrome에 그려 기준 이미지와 비교해요. 리팩토링하면서 디자인이 안 바뀌었다는 증거예요.
+- Turborepo가 결과를 캐시해서, 바뀐 앱만 다시 돌아요.
+- 앱 하나만 볼 때는 그 폴더에서 `pnpm dev`.
 
 <br />
 
-## 폴더 규칙
+## Claude Code 하네스
 
-```
-projects/
-└─ NN-이름/      번호는 만든 순서
-   ├─ README.md  이게 뭔지, 어떻게 켜는지
-   └─ ...        프로젝트마다 스택이 달라서 각자 알아서
-```
+AI와 같이 만들다 보니, AI가 실수해도 레포가 먼저 잡아 주게 만들었어요.
+OpenAI, Anthropic, Martin Fowler 블로그의 하네스 엔지니어링 글을 근거로 짰고, 요소마다 근거는 [docs/HARNESS.md](docs/HARNESS.md)에 있어요.
 
-커밋은 `feat(NN-이름): 한 일` 형식으로 남겨요.
+| | 하는 일 | 어디에 |
+|---|---|---|
+| **가이드** | 짧은 지도(100줄 안팎)와 경로별 규칙. 필요한 폴더를 만질 때만 규칙이 붙어요 | `AGENTS.md` · `CLAUDE.md` · `.claude/rules/` |
+| **센서** | 저장하면 포맷, 턴을 끝내기 전 타입체크·구조 검사. 실패하면 못 끝내요. lockfile·`.env`는 수정 차단 | `.claude/hooks/` · `.claude/settings.json` |
+| **역할** | 기획 · 디자인 · QA · 리뷰 에이전트는 읽고 판정만 하고, 코드는 메인 세션 하나만 써요 | `.claude/agents/` · `/feature` |
+| **래칫** | 기존 구조 위반은 기준선에 두고 줄어들기만 하게. 같은 실수가 반복되면 규칙을 하나 조여요 | `scripts/arch-baseline.json` · `/harness-ratchet` |
+
+리팩토링 계획과 앱별 진행 상태는 [docs/refactor/](docs/refactor/PLAN.md)에 남겨요.
 
 <br />
 

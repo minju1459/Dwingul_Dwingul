@@ -52,6 +52,7 @@
 
 | 날짜 | 한 일 | 다음 |
 |---|---|---|
+| 2026-12-10 | 루트 README를 구조·스택·검증·하네스 중심으로 다시 씀. 앱별 실행 표는 빼고 `pnpm verify` 한 줄로. 02 스크린샷이 Google Fonts 로딩에 따라 흔들려 테스트에서 글꼴 고정 | 남은 기준선(09 Hud.tsx) 정리 여부 |
 | 2026-12-10 | 09 이전. 앱 lockfile·biome.json을 없애고 의존성을 catalog로. 효과음 엔진은 `@dwingul/audio`. 타이틀 화면 스크린샷 테스트 추가. `wrangler deploy --dry-run`까지만 확인, 실제 배포는 안 함 | 루트 README |
 | 2026-12-10 | 08 이전. `packages/audio`를 만들고 sound.ts를 네 파일로 나눠 기준선 항목을 지움(사용자 승인). 렌더 중 ref 쓰기는 effect로, 부순 횟수는 `useSyncExternalStore`로. 브라우저로 누르기→완파→카운트 증가 확인 | 09 이전 |
 | 2026-12-10 | 07 이전. framer-motion 15로 올리고 브라우저로 엔딩까지 재생 확인. Biome 포맷 후 500줄을 넘어 배경 조각을 분리. 안 쓰는 다음 에피소드 코드는 `features/song-world`에 남김 | 08 이전 |
