@@ -25,7 +25,7 @@
 - [x] 3-02 안자는 사람
 - [x] 3-03 비 오는 날의 메모 (+ packages/canvas)
 - [x] 3-04 나고먐미인데 (TS 전환만)
-- [ ] 3-05 호감판독기
+- [x] 3-05 호감판독기
 - [ ] 3-06 생일 축하해 (+ packages/audio)
 - [ ] 3-07 한로로 Universe
 - [ ] 3-08 WAKPPU (packages/audio, canvas 사용)
@@ -51,6 +51,7 @@
 
 | 날짜 | 한 일 | 다음 |
 |---|---|---|
+| 2026-12-10 | 05 이전. effect 안 setState를 `useSyncExternalStore`로. openai SDK 7로 올림(키 없는 mock 경로만 확인, 실제 Gemini 호출은 못 돌림). Compiler 규칙은 임시 ESLint(react-hooks)로 0건 확인 | 06 이전 |
 | 2026-12-10 | 04 TS 전환. renderer는 일반 스크립트로 나오게 `moduleDetection: auto`(TS 7 기본값이면 `exports`가 붙어 멈춘다). 리눅스 xvfb에서 고양이가 걷는 것까지 확인 | 05 이전 |
 | 2026-12-10 | 03 이전. 빗방울 캔버스의 DPR 맞춤·rAF 루프를 `packages/canvas`로 뺌. 곡 섞기는 `drawNextSong`으로 떼어 단위 테스트 | 04 이전 |
 | 2026-12-10 | 02 이전. effect 안 setState는 훅 콜백(useEffectEvent)과 카운터로 바꿈. 안 쓰던 Stars.tsx 삭제(사용자 승인) | 03 이전 |
