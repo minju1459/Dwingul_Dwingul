@@ -1,0 +1,7 @@
+{
+  "$comment": "이미 있던 구조 위반 목록. 줄어들기만 한다. 고친 항목은 사람이 지운다. 에이전트는 이 파일을 고칠 수 없다(.claude/hooks/protect.sh).",
+  "allowed": [
+    "file-size projects/08-wakppu/src/lib/wakppu/sound.ts",
+    "file-size projects/09-snowball-village/src/client/ui/Hud.tsx"
+  ]
+}
