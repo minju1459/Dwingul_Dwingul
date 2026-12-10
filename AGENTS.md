@@ -40,7 +40,16 @@ pnpm vitest run src/shared/rules.test.ts   # 테스트 파일 하나만
 pnpm build
 ```
 
-04 나고먐미인데는 macOS에서 `npm start`로만 확인할 수 있다.
+04 나고먐미인데 (pnpm, Electron)
+
+```bash
+cd projects/04-desktop-cat
+pnpm typecheck
+pnpm lint
+pnpm build && timeout 8 xvfb-run -a pnpm exec electron . --no-sandbox   # 리눅스에서 창이 뜨는지만
+```
+
+진짜 실행 확인(투명 창, Dock 위치)은 macOS에서 `pnpm start`로 사람이 한다.
 
 ## 함정
 

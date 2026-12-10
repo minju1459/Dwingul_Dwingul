@@ -58,11 +58,11 @@
       "id": "04-desktop-cat",
       "kind": "electron",
       "checks": {
-        "workspace": false,
-        "biome": false,
-        "typescript": false,
-        "typecheck": false,
-        "readme": false
+        "workspace": true,
+        "biome": true,
+        "typescript": true,
+        "typecheck": true,
+        "readme": true
       }
     },
     {
