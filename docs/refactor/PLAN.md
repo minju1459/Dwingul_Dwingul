@@ -1,0 +1,51 @@
+# 리팩토링 계획
+
+목표: 앱 9개를 pnpm 모노레포 하나로 모으고, 같은 도구(Biome, Vitest, TypeScript strict)로 검사되게 만든다. 앱의 동작과 디자인은 바꾸지 않는다.
+
+앱별 통과 여부는 [progress.json](progress.json)이 기준이다. 항목은 명령을 실제로 돌려 통과한 뒤에만 `true`로 바꾼다.
+
+## 순서
+
+1. 하네스 (CLAUDE.md, AGENTS.md, docs/, .claude/, scripts/)
+2. 루트 workspace: `pnpm-workspace.yaml`(catalog strict), `turbo.json`, 루트 `biome.json`, `packages/tsconfig`, `packages/biome-config`
+3. 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09, 앱 하나씩
+   - 03, 06, 08을 옮길 때 `packages/canvas`, `packages/audio`를 만들고 채운다
+   - 09는 마지막. 배포 중이라 배포는 사람에게 묻는다
+4. 루트 README와 앱 README 정리
+
+## 앱 하나의 완료 기준
+
+[REFACTOR_PROMPT.md](REFACTOR_PROMPT.md)의 "완료 기준"과 같다. 요약하면 앱 폴더에서 `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`가 통과하고, `node scripts/check-architecture.mjs`가 통과하고, reviewer가 버그를 못 찾은 상태.
+
+## 체크리스트
+
+- [x] 1. 하네스
+- [ ] 2. 루트 workspace
+- [ ] 3-01 모르는 편지
+- [ ] 3-02 안자는 사람
+- [ ] 3-03 비 오는 날의 메모 (+ packages/canvas)
+- [ ] 3-04 나고먐미인데 (TS 전환만)
+- [ ] 3-05 호감판독기
+- [ ] 3-06 생일 축하해 (+ packages/audio)
+- [ ] 3-07 한로로 Universe
+- [ ] 3-08 WAKPPU (packages/audio, canvas 사용)
+- [ ] 3-09 눈덩이 마을 (packages/audio 사용, catalog 편입)
+- [ ] 4. README 정리
+
+## 결정 기록
+
+| 날짜 | 결정 | 이유 |
+|---|---|---|
+| 2026-12-10 | Vitest는 4가 아니라 5.1.2 | 09가 이미 5를 쓰고, 지금 최신이 5다 |
+| 2026-12-10 | Next는 16.5.1 | 16.5.x 중 최신 |
+| 2026-12-10 | ESLint를 지우면 React Compiler 규칙 검사도 사라진다. Compiler를 켜기 전에 기준선의 위반을 먼저 고친다 | Biome에는 react-hooks v7 Compiler 규칙이 없다 |
+| 2026-12-10 | FSD는 app / features / shared 세 층만 | 한 화면짜리 앱이라 층이 더 있으면 빈 폴더만 늘어난다 |
+| 2026-12-10 | 04는 TS 전환과 타입체크까지만 | macOS 전용이라 여기서 실행 확인을 못 한다 |
+
+## 진행 기록
+
+새 세션은 이 표와 `git log --oneline -10`부터 본다. 한 줄씩 위에 추가한다.
+
+| 날짜 | 한 일 | 다음 |
+|---|---|---|
+| 2026-12-10 | 하네스 작성, 기준선 측정([AUDIT.md](AUDIT.md)) | 루트 workspace |

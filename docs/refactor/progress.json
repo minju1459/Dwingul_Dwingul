@@ -1,0 +1,144 @@
+{
+  "$comment": "앱별 이전 상태. 항목은 실제로 명령을 돌려 통과를 확인한 뒤에만 true로 바꾼다. 항목을 지우거나 이름을 바꾸지 않는다.",
+  "root": {
+    "workspace": false,
+    "catalog": false,
+    "turbo": false,
+    "biome": false,
+    "harness": true
+  },
+  "apps": [
+    {
+      "id": "01-starter",
+      "kind": "next",
+      "checks": {
+        "workspace": false,
+        "biome": false,
+        "typecheck": false,
+        "test": false,
+        "visual": false,
+        "build": false,
+        "fsd": false,
+        "compiler": false,
+        "readme": false
+      }
+    },
+    {
+      "id": "02-the-button",
+      "kind": "next",
+      "checks": {
+        "workspace": false,
+        "biome": false,
+        "typecheck": false,
+        "test": false,
+        "visual": false,
+        "build": false,
+        "fsd": false,
+        "compiler": false,
+        "readme": false
+      }
+    },
+    {
+      "id": "03-rainy-songs",
+      "kind": "next",
+      "checks": {
+        "workspace": false,
+        "biome": false,
+        "typecheck": false,
+        "test": false,
+        "visual": false,
+        "build": false,
+        "fsd": false,
+        "compiler": false,
+        "shared-packages": false,
+        "readme": false
+      }
+    },
+    {
+      "id": "04-desktop-cat",
+      "kind": "electron",
+      "checks": {
+        "workspace": false,
+        "biome": false,
+        "typescript": false,
+        "typecheck": false,
+        "readme": false
+      }
+    },
+    {
+      "id": "05-hogam-detector",
+      "kind": "next",
+      "checks": {
+        "workspace": false,
+        "biome": false,
+        "typecheck": false,
+        "test": false,
+        "visual": false,
+        "build": false,
+        "fsd": false,
+        "compiler": false,
+        "readme": false
+      }
+    },
+    {
+      "id": "06-birthday-cake",
+      "kind": "next",
+      "checks": {
+        "workspace": false,
+        "biome": false,
+        "typecheck": false,
+        "test": false,
+        "visual": false,
+        "build": false,
+        "fsd": false,
+        "compiler": false,
+        "shared-packages": false,
+        "readme": false
+      }
+    },
+    {
+      "id": "07-hanroro",
+      "kind": "next",
+      "checks": {
+        "workspace": false,
+        "biome": false,
+        "typecheck": false,
+        "test": false,
+        "visual": false,
+        "build": false,
+        "fsd": false,
+        "compiler": false,
+        "readme": false
+      }
+    },
+    {
+      "id": "08-wakppu",
+      "kind": "next",
+      "checks": {
+        "workspace": false,
+        "biome": false,
+        "typecheck": false,
+        "test": false,
+        "visual": false,
+        "build": false,
+        "fsd": false,
+        "compiler": false,
+        "shared-packages": false,
+        "readme": false
+      }
+    },
+    {
+      "id": "09-snowball-village",
+      "kind": "vite",
+      "checks": {
+        "workspace": false,
+        "catalog": false,
+        "typecheck": false,
+        "test": false,
+        "build": false,
+        "shared-packages": false,
+        "readme": false
+      }
+    }
+  ]
+}
