@@ -1,4 +1,4 @@
-import { RainyScene } from "@/components/scene/RainyScene";
+import { RainyScene } from "./_components/RainyScene";
 
 export default function Home() {
   return <RainyScene />;

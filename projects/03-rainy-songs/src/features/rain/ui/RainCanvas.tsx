@@ -1,5 +1,6 @@
 "use client";
 
+import { sizeCanvas, startFrameLoop } from "@dwingul/canvas";
 import { useEffect, useRef } from "react";
 
 type RainCanvasProps = {
@@ -132,22 +133,14 @@ export function RainCanvas({ onHit, onMiss }: RainCanvasProps) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let dpr = window.devicePixelRatio || 1;
     let width = window.innerWidth;
     let height = window.innerHeight;
     let groundY = height * GROUND_RATIO;
     let grass: GrassTuft[] = generateGrass(width, 80, 1234);
 
     const resize = () => {
-      dpr = window.devicePixelRatio || 1;
-      width = window.innerWidth;
-      height = window.innerHeight;
+      ({ width, height } = sizeCanvas(canvas, ctx, window.innerWidth, window.innerHeight));
       groundY = height * GROUND_RATIO;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       grass = generateGrass(width, Math.floor(width / 14), 1234);
     };
     resize();
@@ -186,8 +179,6 @@ export function RainCanvas({ onHit, onMiss }: RainCanvasProps) {
       }
     };
     canvas.addEventListener("click", handleClick);
-
-    let raf = 0;
 
     const drawGround = () => {
       ctx.save();
@@ -276,14 +267,12 @@ export function RainCanvas({ onHit, onMiss }: RainCanvasProps) {
       drawGround();
       drawDrops();
       drawSplashes();
-
-      raf = requestAnimationFrame(tick);
     };
 
-    raf = requestAnimationFrame(tick);
+    const stopLoop = startFrameLoop(tick);
 
     return () => {
-      cancelAnimationFrame(raf);
+      stopLoop();
       window.removeEventListener("resize", resize);
       canvas.removeEventListener("click", handleClick);
     };

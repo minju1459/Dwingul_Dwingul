@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Song } from "@/lib/songs";
+import type { Song } from "../model/songs";
 
 type SongCardProps = {
   song: Song;

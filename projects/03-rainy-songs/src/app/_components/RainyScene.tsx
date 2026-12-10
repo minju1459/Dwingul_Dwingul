@@ -1,13 +1,9 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { MuteButton } from "@/components/controls/MuteButton";
-import { type MissEvent, MissPop } from "@/components/miss/MissPop";
-import { SongCard } from "@/components/song/SongCard";
-import { useRainSound } from "@/hooks/useRainSound";
-import type { Song } from "@/lib/songs";
-import { shuffledDeck } from "@/lib/songs";
-import { RainCanvas } from "./RainCanvas";
+import { type MissEvent, MissPop, RainCanvas } from "@/features/rain";
+import { MuteButton, useRainSound } from "@/features/rain-sound";
+import { drawNextSong, type Song, SongCard, shuffledDeck } from "@/features/song";
 
 const MISS_DURATION_MS = 900;
 
@@ -20,25 +16,10 @@ export function RainyScene() {
   const { muted, toggle } = useRainSound();
 
   const pickNextSong = useCallback((): Song => {
-    if (deckRef.current.length === 0) {
-      deckRef.current = shuffledDeck();
-      // 새 사이클 첫 곡이 직전 사이클 마지막 곡과 같으면 한 칸 뒤로 밀어 회피
-      if (
-        deckRef.current[0] &&
-        lastSongRef.current &&
-        deckRef.current[0].artist === lastSongRef.current.artist &&
-        deckRef.current[0].title === lastSongRef.current.title &&
-        deckRef.current.length > 1
-      ) {
-        const swap = deckRef.current[0];
-        deckRef.current[0] = deckRef.current[1];
-        deckRef.current[1] = swap;
-      }
-    }
-    const next = deckRef.current.shift();
-    if (!next) throw new Error("songs.ts에 곡이 하나도 없다");
-    lastSongRef.current = next;
-    return next;
+    const { song, deck } = drawNextSong(deckRef.current, lastSongRef.current);
+    deckRef.current = deck;
+    lastSongRef.current = song;
+    return song;
   }, []);
 
   const handleHit = useCallback(() => {
