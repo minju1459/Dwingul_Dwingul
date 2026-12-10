@@ -5,7 +5,7 @@
 <img src="docs/screens/cover.webp" alt="뒹굴뒹굴 프로젝트 모음" width="100%" />
 
 ```
-아이디어 하나를 하루 이틀 안에 기획부터 배포까지. AI 에이전트와 함께 만드는 웹 프로젝트 모음
+아이디어 하나를 하루 이틀 안에 기획부터 배포까지. AI 에이전트와 함께 만드는 웹 프로젝트 모음입니다
 ```
 
 ![Next.js](https://img.shields.io/badge/Next.js_16.5-000000?style=flat&logo=nextdotjs&logoColor=white)
@@ -23,15 +23,15 @@
 
 ## 🤖 CLAUDE CODE HARNESS
 
-기획·디자인·개발을 Claude Code와 함께 진행한다. 에이전트가 실수해도 사람이 매번 지적하지 않도록, 레포 자체에 가이드와 검사 장치를 넣었다.
-OpenAI, Anthropic, Martin Fowler의 하네스 엔지니어링 글을 근거로 구성했고, 요소별 근거는 [docs/HARNESS.md](docs/HARNESS.md)에 정리했다.
+기획·디자인·개발을 Claude Code와 함께 진행합니다. 에이전트가 실수해도 사람이 매번 지적하지 않도록, 레포 자체에 가이드와 검사 장치를 넣었습니다.
+OpenAI, Anthropic, Martin Fowler의 하네스 엔지니어링 글을 근거로 구성했고, 요소별 근거는 [docs/HARNESS.md](docs/HARNESS.md)에 정리했습니다.
 
 | 구분 | 내용 | 위치 |
 |---|---|---|
-| **가이드** | 100줄 안팎의 지도 문서와 폴더별 규칙. 해당 경로를 수정할 때만 규칙이 붙는다 | `AGENTS.md` · `.claude/rules/` |
-| **센서** | 저장 시 자동 포맷, 턴 종료 전 타입체크·구조 검사. 실패하면 작업을 끝낼 수 없다. lockfile·`.env` 수정 차단 | `.claude/hooks/` · `.claude/settings.json` |
-| **역할 분리** | 기획·디자인·QA·리뷰 에이전트는 읽고 판정만 한다. 코드는 메인 세션 하나만 작성 | `.claude/agents/` · `/feature` |
-| **래칫** | 기존 구조 위반은 기준선으로 관리하고 줄어들기만 하게 한다. 같은 실수가 반복되면 규칙을 하나 추가 | `scripts/arch-baseline.json` · `/harness-ratchet` |
+| **가이드** | 100줄 안팎의 지도 문서와 폴더별 규칙. 해당 경로를 수정할 때만 규칙이 붙습니다 | `AGENTS.md` · `.claude/rules/` |
+| **센서** | 저장 시 자동 포맷, 턴 종료 전 타입체크·구조 검사. 실패하면 작업을 끝낼 수 없습니다. lockfile·`.env` 수정을 차단합니다 | `.claude/hooks/` · `.claude/settings.json` |
+| **역할 분리** | 기획·디자인·QA·리뷰 에이전트는 읽고 판정만 합니다. 코드는 메인 세션 하나만 작성합니다 | `.claude/agents/` · `/feature` |
+| **래칫** | 기존 구조 위반은 기준선으로 관리하고 줄어들기만 하게 합니다. 같은 실수가 반복되면 규칙을 하나 추가합니다 | `scripts/arch-baseline.json` · `/harness-ratchet` |
 
 <br />
 
@@ -131,7 +131,7 @@ OpenAI, Anthropic, Martin Fowler의 하네스 엔지니어링 글을 근거로 �
 └─📂 .claude               훅, 규칙, 스킬, 역할 에이전트
 ```
 
-import 방향은 `app → features → shared` 한 방향으로 제한하고, `scripts/check-architecture.mjs`가 검사한다.
+import 방향은 `app → features → shared` 한 방향으로 제한하고, `scripts/check-architecture.mjs`가 검사합니다.
 
 <br />
 
@@ -142,11 +142,11 @@ pnpm install
 pnpm verify   # 구조 검사 · 문서 링크 · Biome → 전체 앱 typecheck · lint · test · build
 ```
 
-- 화면은 Vitest Browser Mode로 실제 Chrome에서 렌더링한 뒤 기준 이미지와 비교한다. 리팩토링 전후로 디자인이 바뀌지 않았는지 확인하는 용도.
-- Turborepo 캐시로 변경된 앱만 다시 검사한다.
-- 개별 실행은 각 앱 폴더에서 `pnpm dev`.
+- 화면은 Vitest Browser Mode로 실제 Chrome에서 렌더링한 뒤 기준 이미지와 비교합니다. 리팩토링 전후로 디자인이 바뀌지 않았는지 확인하는 용도입니다.
+- Turborepo 캐시로 변경된 앱만 다시 검사합니다.
+- 개별 실행은 각 앱 폴더에서 `pnpm dev`로 실행합니다.
 
-리팩토링 계획과 앱별 진행 상태는 [docs/refactor/](docs/refactor/PLAN.md)에 기록한다.
+리팩토링 계획과 앱별 진행 상태는 [docs/refactor/](docs/refactor/PLAN.md)에 기록합니다.
 
 <br />
 

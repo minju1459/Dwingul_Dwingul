@@ -2,10 +2,10 @@
 
 <img src="../../docs/screens/02.webp" alt="안자는 사람" width="360" />
 
-밤하늘 아래 세상에 하나뿐인 빨간 버튼. 지금 깨어 있는 사람만 누를 수 있다.
-누르면 숫자가 올라가고, 가끔 다른 누군가가 누른 흔적도 보인다.
+밤하늘 아래 세상에 하나뿐인 빨간 버튼입니다. 지금 깨어 있는 사람만 누를 수 있습니다.
+누르면 숫자가 올라가고, 가끔 다른 누군가가 누른 흔적도 보입니다.
 
-다른 사람의 누름과 접속자 수는 `src/features/the-button/model/useFakeRealtime.ts`가 흉내 낸다. 실시간 서버는 아직 없다.
+다른 사람의 누름과 접속자 수는 `src/features/the-button/model/useFakeRealtime.ts`가 흉내 냅니다. 실시간 서버는 아직 없습니다.
 
 ## 실행
 
