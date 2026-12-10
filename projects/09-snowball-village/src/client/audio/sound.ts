@@ -1,41 +1,30 @@
 // 소리 파일 없이 Web Audio로 직접 만드는 효과음과 오르골 배경음.
 // 브라우저 정책상 첫 클릭 뒤에 unlock()을 불러야 소리가 난다.
 
+import { createAudioEngine, makeNoiseBuffer } from "@dwingul/audio";
+
+const engine = createAudioEngine({ volume: 0.9 });
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let noise: AudioBuffer | null = null;
 let fireGain: GainNode | null = null;
 let musicTimer: ReturnType<typeof setTimeout> | null = null;
-let muted = false;
-
-function makeNoise(c: AudioContext) {
-  const b = c.createBuffer(1, c.sampleRate * 1, c.sampleRate);
-  const d = b.getChannelData(0);
-  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  return b;
-}
 
 export function unlock() {
   if (ctx) {
-    if (ctx.state === "suspended") void ctx.resume();
+    engine.ensure(); // 멈춰 있으면 다시 깨운다
     return;
   }
-  try {
-    ctx = new AudioContext();
-  } catch {
-    return;
-  }
-  master = ctx.createGain();
-  master.gain.value = muted ? 0 : 0.9;
-  master.connect(ctx.destination);
-  noise = makeNoise(ctx);
+  ctx = engine.ensure();
+  if (!ctx) return;
+  master = engine.master();
+  noise = makeNoiseBuffer(ctx, 1);
   startFire();
   startMusic();
 }
 
 export function setMuted(m: boolean) {
-  muted = m;
-  if (master && ctx) master.gain.setTargetAtTime(m ? 0 : 0.9, ctx.currentTime, 0.05);
+  engine.setVolume(m ? 0 : 0.9);
 }
 
 function burst(opts: { freq: number; q: number; dur: number; vol: number; type?: BiquadFilterType; delay?: number }) {
