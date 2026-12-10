@@ -9,11 +9,16 @@
 
 ## 실행
 
+레포 루트에서 한 번 `pnpm install` 한 뒤, 이 폴더에서
+
 ```bash
-npm ci
-npm run dev        # http://localhost:3000
+pnpm dev           # http://localhost:3000
+pnpm test          # 곡 섞기 단위 테스트 + 음소거 버튼 스크린샷 비교 (Chrome 필요)
+pnpm build
 ```
+
+빗방울 캔버스의 화면 크기 맞춤과 프레임 루프는 레포 공용 `packages/canvas`를 써요.
 
 ## 만든 재료
 
-Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Canvas 2D
+Next.js 16 (React Compiler) · React 19 · TypeScript · Tailwind CSS 4 · Canvas 2D · Vitest

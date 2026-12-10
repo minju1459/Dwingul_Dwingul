@@ -23,7 +23,7 @@
 - [x] 2. 루트 workspace
 - [x] 3-01 모르는 편지
 - [x] 3-02 안자는 사람
-- [ ] 3-03 비 오는 날의 메모 (+ packages/canvas)
+- [x] 3-03 비 오는 날의 메모 (+ packages/canvas)
 - [ ] 3-04 나고먐미인데 (TS 전환만)
 - [ ] 3-05 호감판독기
 - [ ] 3-06 생일 축하해 (+ packages/audio)
@@ -51,6 +51,7 @@
 
 | 날짜 | 한 일 | 다음 |
 |---|---|---|
+| 2026-12-10 | 03 이전. 빗방울 캔버스의 DPR 맞춤·rAF 루프를 `packages/canvas`로 뺌. 곡 섞기는 `drawNextSong`으로 떼어 단위 테스트 | 04 이전 |
 | 2026-12-10 | 02 이전. effect 안 setState는 훅 콜백(useEffectEvent)과 카운터로 바꿈. 안 쓰던 Stars.tsx 삭제(사용자 승인) | 03 이전 |
 | 2026-12-10 | 01 이전. 스크린샷 테스트는 설치된 Chrome(`channel: "chrome"`)으로 돈다. 컨테이너에서 Playwright 브라우저 다운로드가 막혀 있었다 | 02 이전 |
 | 2026-12-10 | 루트 workspace(catalog strict, Turborepo, Biome 공유 설정, tsconfig 패키지) | 01 이전 |

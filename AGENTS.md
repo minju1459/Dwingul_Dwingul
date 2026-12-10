@@ -18,10 +18,10 @@ node scripts/check-architecture.mjs   # import 방향, 파일 500줄 상한만
 
 옮긴 Next 앱의 `pnpm test`는 단위 테스트와 화면 스크린샷 비교를 같이 돈다. 스크린샷은 설치된 Chrome을 쓴다. 기준 이미지가 없으면 만들고 실패하니 이미지를 보고 다시 돌린다.
 
-아직 옮기지 않은 Next 앱 (03, 05~08, npm)
+아직 옮기지 않은 Next 앱 (05~08, npm)
 
 ```bash
-cd projects/03-rainy-songs
+cd projects/05-hogam-detector
 npm ci
 npx tsc --noEmit
 npm run lint
