@@ -42,3 +42,6 @@ CLAUDE.local.md
 
 # Vitest 브라우저 모드 첨부 파일
 .vitest/
+
+# Playwright MCP 스냅샷
+.playwright-mcp/

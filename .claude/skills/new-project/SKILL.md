@@ -6,6 +6,8 @@ argument-hint: "[NN-이름] [한 줄 설명]"
 
 # 새 앱 추가
 
+기획이 정해지지 않았으면 `/feature`로 명세부터 만든다. 아래는 뼈대 만드는 순서다.
+
 1. `projects/`의 마지막 번호 다음 번호를 쓴다. 폴더 이름은 `NN-영문-케밥`.
 2. 이미 이전을 마친 Next 앱 중 가장 최근 것을 기준으로 뼈대를 복사한다. `package.json`의 버전은 전부 `catalog:`로 둔다. 새 의존성은 먼저 루트 `pnpm-workspace.yaml` catalog에 추가한다.
 3. 폴더는 `src/app`, `src/features/<기능>`, `src/shared`로 시작한다.
