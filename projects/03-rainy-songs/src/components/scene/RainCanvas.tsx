@@ -104,15 +104,14 @@ function drawTeardrop(ctx: CanvasRenderingContext2D, d: Drop) {
   ctx.beginPath();
   ctx.moveTo(0, -h * 0.55);
   ctx.bezierCurveTo(
-    w + j[0] * 0.5, -h * 0.18 + j[1] * 0.4,
-    w + j[2] * 0.5, h * 0.28 + j[3] * 0.4,
-    0 + j[4] * 0.3, h * 0.45 + j[5] * 0.3
+    w + j[0] * 0.5,
+    -h * 0.18 + j[1] * 0.4,
+    w + j[2] * 0.5,
+    h * 0.28 + j[3] * 0.4,
+    0 + j[4] * 0.3,
+    h * 0.45 + j[5] * 0.3,
   );
-  ctx.bezierCurveTo(
-    -w + j[6] * 0.5, h * 0.28 + j[7] * 0.4,
-    -w + j[0] * 0.5, -h * 0.18 + j[1] * 0.4,
-    0, -h * 0.55
-  );
+  ctx.bezierCurveTo(-w + j[6] * 0.5, h * 0.28 + j[7] * 0.4, -w + j[0] * 0.5, -h * 0.18 + j[1] * 0.4, 0, -h * 0.55);
   ctx.stroke();
   ctx.restore();
 }
@@ -154,9 +153,7 @@ export function RainCanvas({ onHit, onMiss }: RainCanvasProps) {
     resize();
     window.addEventListener("resize", resize);
 
-    const drops: Drop[] = Array.from({ length: DROP_COUNT }, () =>
-      makeDrop(width, height)
-    );
+    const drops: Drop[] = Array.from({ length: DROP_COUNT }, () => makeDrop(width, height));
     const splashes: Splash[] = [];
 
     const handleClick = (e: MouseEvent) => {

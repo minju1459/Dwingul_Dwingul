@@ -3,6 +3,7 @@ packages:
   - packages/*
   - projects/01-starter
   - projects/02-the-button
+  - projects/03-rainy-songs
 
 # 의존성 버전은 여기서만 정한다. 앱 package.json에는 "catalog:"만 쓴다.
 catalogMode: strict

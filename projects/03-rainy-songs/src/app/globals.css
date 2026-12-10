@@ -11,11 +11,8 @@
   --paper-shadow: #c5b98f;
   --paper-ink: #2a2a26;
   --miss: #ff4444;
-  --font-display:
-    "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
-    "Malgun Gothic", sans-serif;
-  --font-doodle:
-    "Gaegu", "Single Day", "Apple SD Gothic Neo", "Malgun Gothic", cursive;
+  --font-display: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-doodle: "Gaegu", "Single Day", "Apple SD Gothic Neo", "Malgun Gothic", cursive;
 }
 
 html,

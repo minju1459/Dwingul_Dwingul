@@ -38,7 +38,17 @@ export function MuteButton({ muted, onToggle }: MuteButtonProps) {
         e.currentTarget.style.background = "transparent";
       }}
     >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        aria-hidden="true"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
         {muted ? (
           <>

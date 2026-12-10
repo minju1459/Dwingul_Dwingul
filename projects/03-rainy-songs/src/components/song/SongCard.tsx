@@ -53,12 +53,12 @@ export function SongCard({ song, onClose }: SongCardProps) {
               : "rotate(-2deg) scale(0.9)",
           opacity: visible ? 1 : 0,
           filter: visible ? "blur(0)" : "blur(3px)",
-          transition:
-            "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, filter 0.35s ease",
+          transition: "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, filter 0.35s ease",
         }}
       >
         {/* 손그림 종이 — 우글우글한 테두리 */}
         <svg
+          aria-hidden="true"
           viewBox="0 0 340 200"
           preserveAspectRatio="none"
           style={{

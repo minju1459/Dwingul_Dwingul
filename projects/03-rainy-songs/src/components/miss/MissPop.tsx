@@ -25,8 +25,7 @@ export function MissPop({ miss }: MissPopProps) {
         fontSize: 30,
         letterSpacing: 2,
         color: "var(--ink)",
-        textShadow:
-          "0 0 10px rgba(0,0,0,0.85), 0 2px 4px rgba(0,0,0,0.7)",
+        textShadow: "0 0 10px rgba(0,0,0,0.85), 0 2px 4px rgba(0,0,0,0.7)",
         animation: "miss-pop 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
         transform: "translate(-50%, -50%)",
         whiteSpace: "nowrap",

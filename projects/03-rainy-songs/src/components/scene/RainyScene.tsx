@@ -1,13 +1,13 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { RainCanvas } from "./RainCanvas";
-import { SongCard } from "@/components/song/SongCard";
-import { MissPop, type MissEvent } from "@/components/miss/MissPop";
 import { MuteButton } from "@/components/controls/MuteButton";
+import { type MissEvent, MissPop } from "@/components/miss/MissPop";
+import { SongCard } from "@/components/song/SongCard";
 import { useRainSound } from "@/hooks/useRainSound";
 import type { Song } from "@/lib/songs";
 import { shuffledDeck } from "@/lib/songs";
+import { RainCanvas } from "./RainCanvas";
 
 const MISS_DURATION_MS = 900;
 
@@ -35,7 +35,8 @@ export function RainyScene() {
         deckRef.current[1] = swap;
       }
     }
-    const next = deckRef.current.shift()!;
+    const next = deckRef.current.shift();
+    if (!next) throw new Error("songs.ts에 곡이 하나도 없다");
     lastSongRef.current = next;
     return next;
   }, []);
@@ -62,13 +63,7 @@ export function RainyScene() {
         <MissPop key={m.id} miss={m} />
       ))}
 
-      {currentSong && (
-        <SongCard
-          key={revealKey}
-          song={currentSong}
-          onClose={() => setCurrentSong(null)}
-        />
-      )}
+      {currentSong && <SongCard key={revealKey} song={currentSong} onClose={() => setCurrentSong(null)} />}
 
       <MuteButton muted={muted} onToggle={toggle} />
 
