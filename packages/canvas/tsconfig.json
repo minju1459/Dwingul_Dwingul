@@ -1,0 +1,4 @@
+{
+  "extends": "@dwingul/tsconfig/base.json",
+  "include": ["src"]
+}
