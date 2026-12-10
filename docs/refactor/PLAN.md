@@ -27,7 +27,7 @@
 - [x] 3-04 나고먐미인데 (TS 전환만)
 - [x] 3-05 호감판독기
 - [x] 3-06 생일 축하해 (packages/canvas 사용)
-- [ ] 3-07 한로로 Universe
+- [x] 3-07 한로로 Universe
 - [ ] 3-08 WAKPPU (+ packages/audio, canvas 사용)
 - [ ] 3-09 눈덩이 마을 (packages/audio 사용, catalog 편입)
 - [ ] 4. README 정리
@@ -52,6 +52,7 @@
 
 | 날짜 | 한 일 | 다음 |
 |---|---|---|
+| 2026-12-10 | 07 이전. framer-motion 15로 올리고 브라우저로 엔딩까지 재생 확인. Biome 포맷 후 500줄을 넘어 배경 조각을 분리. 안 쓰는 다음 에피소드 코드는 `features/song-world`에 남김 | 08 이전 |
 | 2026-12-10 | 06 이전. 렌더 중 ref 쓰기(phaseRef)를 없앰. 촛불·색종이 캔버스는 `packages/canvas`. 브라우저 테스트에서 next/image가 `process.env`를 읽어서 browser 프로젝트에만 `define` | 07 이전 |
 | 2026-12-10 | 05 이전. effect 안 setState를 `useSyncExternalStore`로. openai SDK 7로 올림(키 없는 mock 경로만 확인, 실제 Gemini 호출은 못 돌림). Compiler 규칙은 임시 ESLint(react-hooks)로 0건 확인 | 06 이전 |
 | 2026-12-10 | 04 TS 전환. renderer는 일반 스크립트로 나오게 `moduleDetection: auto`(TS 7 기본값이면 `exports`가 붙어 멈춘다). 리눅스 xvfb에서 고양이가 걷는 것까지 확인 | 05 이전 |

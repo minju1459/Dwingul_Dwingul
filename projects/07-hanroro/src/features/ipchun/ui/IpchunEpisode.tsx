@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import PixelCharacter from "@/shared/ui/PixelCharacter";
+import { lerpRGB, type RGB } from "../model/color";
 import IpchunDialog from "./IpchunDialog";
 import {
   BlueFinalFlower,
@@ -28,15 +29,6 @@ const RUN_SPEED = 3.5; // 달리기 (~8s)
 const ARRIVE_SPEED = 1.4;
 
 type Phase = "walk" | "discover" | "run" | "arrive" | "dialog";
-
-// ─── 색상 보간 ─────────────────────────────────────────────────────────────
-function lerp(a: number, b: number, t: number) {
-  return Math.round(a + (b - a) * Math.max(0, Math.min(1, t)));
-}
-type RGB = [number, number, number];
-function lerpRGB(c1: RGB, c2: RGB, t: number) {
-  return `rgb(${lerp(c1[0], c2[0], t)},${lerp(c1[1], c2[1], t)},${lerp(c1[2], c2[2], t)})`;
-}
 
 const GRAY_TOP: RGB = [60, 60, 70];
 const GRAY_BOT: RGB = [105, 105, 115];
