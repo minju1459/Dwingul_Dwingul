@@ -15,7 +15,7 @@
 
 - pnpm workspace 하나에 앱과 패키지가 다 들어 있다. 의존성 버전은 루트 `pnpm-workspace.yaml`의 catalog 한 곳에서만 정한다(`catalogMode: strict`). 앱 `package.json`에는 `catalog:`만 쓴다.
 - Turborepo가 `build`, `typecheck`, `lint`, `test`를 앱/패키지 단위로 캐시하고, 의존하는 패키지부터 돌린다.
-- 린트와 포맷은 Biome 하나. 루트 `biome.json`을 앱이 물려받는다.
+- 린트와 포맷은 Biome 하나. 규칙은 `packages/biome-config`, 루트 `biome.json`이 그걸 불러오고 앱은 루트 설정을 그대로 쓴다. 아직 안 옮긴 앱은 루트 `biome.json`의 `files.includes`에서 빠져 있다.
 
 ## 의존 방향
 
@@ -47,7 +47,7 @@ FSD의 pages, widgets, entities 층은 쓰지 않는다. 앱이 한 화면짜리
 
 | 패키지 | 내용 |
 |---|---|
-| `packages/tsconfig` | strict 기본 설정, Next용, Vite용 |
+| `packages/tsconfig` | strict 기본 설정(`base.json`), Next용(`nextjs.json`) |
 | `packages/biome-config` | 루트 biome.json이 쓰는 공용 규칙 |
 | `packages/audio` | AudioContext 지연 생성과 unlock, 마스터 게인, 노이즈 버퍼 |
 | `packages/canvas` | DPR 맞춤 캔버스, rAF 루프 훅 |

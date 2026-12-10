@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "root": true,
+  "extends": ["@dwingul/biome-config/biome"],
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "**",
+      "!**/pnpm-lock.yaml",
+      "!**/*.md",
+      "!**/next-env.d.ts",
+      "!**/__screenshots__",
+      "!projects/01-starter",
+      "!projects/02-the-button",
+      "!projects/03-rainy-songs",
+      "!projects/04-desktop-cat",
+      "!projects/05-hogam-detector",
+      "!projects/06-birthday-cake",
+      "!projects/07-hanroro",
+      "!projects/08-wakppu",
+      "!projects/09-snowball-village"
+    ]
+  }
+}

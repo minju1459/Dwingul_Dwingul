@@ -5,12 +5,16 @@
 
 ## 명령어
 
-레포 전체 검사 (루트에서, node만 있으면 된다)
+루트 (pnpm 10, Node 22)
 
 ```bash
-node scripts/check-architecture.mjs   # import 방향, 파일 500줄 상한
-node scripts/check-docs.mjs           # 문서 상대 링크
+pnpm install
+pnpm check      # 구조 검사 + 문서 링크 + Biome
+pnpm verify     # check + 옮긴 앱 전부 typecheck·lint·test·build (Turborepo 캐시)
+node scripts/check-architecture.mjs   # import 방향, 파일 500줄 상한만
 ```
+
+옮긴 앱은 `pnpm-workspace.yaml`의 `packages`에 들어 있다.
 
 아직 옮기지 않은 Next 앱 (01~03, 05~08, npm)
 

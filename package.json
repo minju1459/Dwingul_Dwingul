@@ -1,0 +1,23 @@
+{
+  "name": "dwingul",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "check": "node scripts/check-architecture.mjs && node scripts/check-docs.mjs && biome check .",
+    "verify": "pnpm check && turbo run typecheck lint test build",
+    "format": "biome format --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "@dwingul/biome-config": "workspace:*",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  }
+}

@@ -13,11 +13,14 @@ const SKIP_DIRS = new Set(["node_modules", ".next", "dist", "build", "out", ".tu
 const CODE = /\.(ts|tsx|mts|cts|js|jsx|mjs)$/;
 
 const FIX = {
-  "shared-up": "shared는 위 층(features, app)을 모른다. 이 코드를 features/<기능>으로 옮기거나, 필요한 값을 인자나 props로 받게 바꿔라.",
-  "feature-cross": "features끼리는 서로 import 하지 않는다. 같이 쓰는 부분은 shared로 내리고, 둘을 엮는 건 app 층에서 한다.",
+  "shared-up":
+    "shared는 위 층(features, app)을 모른다. 이 코드를 features/<기능>으로 옮기거나, 필요한 값을 인자나 props로 받게 바꿔라.",
+  "feature-cross":
+    "features끼리는 서로 import 하지 않는다. 같이 쓰는 부분은 shared로 내리고, 둘을 엮는 건 app 층에서 한다.",
   "feature-app": "features는 app 층을 import 하지 않는다. 라우트에서 필요한 값을 props로 내려받아라.",
   "package-escape": "packages/*는 자기 폴더 밖(앱 등)을 import 하지 않는다. 필요한 값은 함수 인자로 받아라.",
-  "package-deep": "공용 패키지는 진입점으로만 쓴다. '@dwingul/<이름>/src/...' 대신 '@dwingul/<이름>'에서 import 하고, 필요하면 패키지 src/index.ts에 export를 추가해라.",
+  "package-deep":
+    "공용 패키지는 진입점으로만 쓴다. '@dwingul/<이름>/src/...' 대신 '@dwingul/<이름>'에서 import 하고, 필요하면 패키지 src/index.ts에 export를 추가해라.",
   "file-size": `파일이 ${MAX_LINES}줄을 넘었다. 역할별로 나눠라(예: 계산은 shared/lib, 그리기는 features/<기능>/ui).`,
 };
 
@@ -56,7 +59,8 @@ function resolveSpec(fromFile, spec, unitRoot) {
   return null;
 }
 
-const IMPORT_RE = /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]|import\s*\(\s*['"]([^'"]+)['"]\s*\)|import\s+['"]([^'"]+)['"]/g;
+const IMPORT_RE =
+  /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]|import\s*\(\s*['"]([^'"]+)['"]\s*\)|import\s+['"]([^'"]+)['"]/g;
 
 const found = [];
 const files = [...walk(join(root, "projects")), ...walk(join(root, "packages"))];
@@ -111,7 +115,9 @@ for (const v of fresh) {
   console.error(`✖ [${v.rule}] ${v.file} (${v.detail})\n  고치는 법: ${FIX[v.rule]}`);
 }
 for (const k of stale) {
-  console.error(`✖ [baseline] '${k}'는 이미 고쳐졌다.\n  고치는 법: scripts/arch-baseline.json에서 이 줄을 지워라. 기준선은 줄어들기만 한다(사람이 지운다).`);
+  console.error(
+    `✖ [baseline] '${k}'는 이미 고쳐졌다.\n  고치는 법: scripts/arch-baseline.json에서 이 줄을 지워라. 기준선은 줄어들기만 한다(사람이 지운다).`,
+  );
 }
 console.error(`\n구조 검사 실패: 새 위반 ${fresh.length}건, 지울 기준선 ${stale.length}건`);
 process.exit(1);
