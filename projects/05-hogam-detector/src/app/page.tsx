@@ -1,4 +1,4 @@
-import { DetectorCard } from "@/components/DetectorCard";
+import { DetectorCard } from "@/features/detector";
 
 export default function Home() {
   return (

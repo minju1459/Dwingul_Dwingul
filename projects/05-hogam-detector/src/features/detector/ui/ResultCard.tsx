@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import type { DetectResult } from "@/lib/types";
+import { buildShareText } from "../model/shareText";
+import type { DetectResult } from "../model/types";
 import { Meter } from "./Meter";
 
 type Props = {
@@ -21,15 +22,6 @@ const VERDICT_TONE: Record<DetectResult["verdict"], string> = {
   애매: "bg-yellow-500/10 text-yellow-300 border-yellow-500/30",
   어쩌면_호감: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30",
 };
-
-function buildShareText(situation: string, result: DetectResult, url: string) {
-  const meters = `희망회로 ${result.hopeMeter}% / 현실가능성 ${result.realityMeter}%`;
-  const lines = ["🧊 LoveSignal", `상황: ${situation}`, "", result.headline, ...result.lines, "", meters];
-  if (url) {
-    lines.push("", `👉 ${url}`);
-  }
-  return lines.join("\n");
-}
 
 // origin은 페이지가 살아 있는 동안 바뀌지 않으니 구독할 게 없다.
 const subscribeNothing = () => () => {};

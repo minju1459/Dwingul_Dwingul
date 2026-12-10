@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { DetectResponse, DetectResult } from "@/lib/types";
+import type { DetectResponse, DetectResult } from "../model/types";
 import { LoadingState } from "./LoadingState";
 import { ResultCard } from "./ResultCard";
 

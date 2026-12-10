@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LOADING_PHRASES } from "@/lib/examples";
+import { LOADING_PHRASES } from "../model/examples";
 
 export function LoadingState() {
   const [phrase, setPhrase] = useState(LOADING_PHRASES[0]);

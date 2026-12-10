@@ -32,7 +32,7 @@ npm run dev
 
 ### API 키 없이 돌리고 싶을 때
 
-`GOOGLE_API_KEY`가 비어 있으면 [src/lib/examples.ts](src/lib/examples.ts)의 mock 응답을 입력 해시 기반으로 골라서 돌려줌. UI/스타일 작업할 때 편함.
+`GOOGLE_API_KEY`가 비어 있으면 [examples.ts](src/features/detector/model/examples.ts)의 mock 응답을 입력 해시 기반으로 골라서 돌려줌. UI/스타일 작업할 때 편함.
 
 ## 구조
 
@@ -94,4 +94,4 @@ Vercel에 그대로 올리면 됨. 환경변수에 `GOOGLE_API_KEY` (선택: `GE
 - 너무 긍정으로 끝내지 말기. 마지막에 "근데 또 사람 일은 모르는 거긴 함." 같은 한 줄만 허용.
 - 욕설/혐오/성적 발언 금지.
 
-자세한 건 [src/lib/prompts.ts](src/lib/prompts.ts) 참고.
+자세한 건 [prompts.ts](src/features/detector/api/prompts.ts) 참고.
