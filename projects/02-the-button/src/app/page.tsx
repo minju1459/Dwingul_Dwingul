@@ -1,4 +1,4 @@
-import { NightScene } from "@/components/scene/NightScene";
+import { NightScene } from "./_components/NightScene";
 
 export default function Home() {
   return <NightScene />;

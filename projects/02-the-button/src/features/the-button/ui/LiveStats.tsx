@@ -1,6 +1,6 @@
 "use client";
 
-import type { ButtonStateSnapshot } from "@/lib/types";
+import type { ButtonStateSnapshot } from "../model/types";
 
 type LiveStatsProps = {
   state: ButtonStateSnapshot;

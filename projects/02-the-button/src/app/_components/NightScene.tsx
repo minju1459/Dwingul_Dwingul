@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BigButton } from "@/components/button/BigButton";
-import { LiveStats } from "@/components/stats/LiveStats";
-import { useFakeRealtime } from "@/hooks/useFakeRealtime";
+import { BigButton, LiveStats, useFakeRealtime } from "@/features/the-button";
 
 const RIPPLE_MS = 900;
 

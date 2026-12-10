@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "@/shared/styles/globals.css";
 
 export const metadata: Metadata = {
   title: "이 세상에 하나뿐인 버튼",

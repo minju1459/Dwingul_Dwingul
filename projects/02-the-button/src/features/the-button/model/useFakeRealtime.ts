@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
-import type { ButtonStateSnapshot, PressEvent } from "@/lib/types";
+import type { ButtonStateSnapshot, PressEvent } from "./types";
 
 const INITIAL_TOTAL_PRESSES = 1_284_207;
 const INITIAL_AWAKE = 1_284;
