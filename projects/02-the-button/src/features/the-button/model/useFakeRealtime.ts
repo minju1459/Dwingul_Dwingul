@@ -1,21 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
+import { driftAwake, nextRemoteDelay } from "./simulation";
 import type { ButtonStateSnapshot, PressEvent } from "./types";
 
 const INITIAL_TOTAL_PRESSES = 1_284_207;
 const INITIAL_AWAKE = 1_284;
 
-/** 다른 사람 클릭 시뮬레이션 간격 (랜덤 ms). */
-const REMOTE_MIN_MS = 1_800;
-const REMOTE_MAX_MS = 7_000;
-
 /** 접속자 수가 출렁이는 간격. */
 const AWAKE_DRIFT_MS = 5_000;
-
-function nextRemoteDelay() {
-  return REMOTE_MIN_MS + Math.random() * (REMOTE_MAX_MS - REMOTE_MIN_MS);
-}
 
 export type UseFakeRealtimeResult = {
   state: ButtonStateSnapshot;
@@ -78,13 +71,7 @@ export function useFakeRealtime({ onRemotePress }: UseFakeRealtimeOptions = {}):
 
   useEffect(() => {
     const id = setInterval(() => {
-      setState((prev) => {
-        const delta = Math.floor(Math.random() * 7) - 3;
-        return {
-          ...prev,
-          awakeCount: Math.max(50, prev.awakeCount + delta),
-        };
-      });
+      setState((prev) => ({ ...prev, awakeCount: driftAwake(prev.awakeCount) }));
     }, AWAKE_DRIFT_MS);
     return () => clearInterval(id);
   }, []);

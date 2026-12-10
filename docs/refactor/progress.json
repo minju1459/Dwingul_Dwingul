@@ -27,15 +27,15 @@
       "id": "02-the-button",
       "kind": "next",
       "checks": {
-        "workspace": false,
-        "biome": false,
-        "typecheck": false,
-        "test": false,
-        "visual": false,
-        "build": false,
-        "fsd": false,
-        "compiler": false,
-        "readme": false
+        "workspace": true,
+        "biome": true,
+        "typecheck": true,
+        "test": true,
+        "visual": true,
+        "build": true,
+        "fsd": true,
+        "compiler": true,
+        "readme": true
       }
     },
     {

@@ -1,18 +1,11 @@
 "use client";
 
+import { formatPressTime } from "../model/format";
 import type { ButtonStateSnapshot } from "../model/types";
 
 type LiveStatsProps = {
   state: ButtonStateSnapshot;
 };
-
-function formatTime(d: Date) {
-  const h = d.getHours().toString().padStart(2, "0");
-  const m = d.getMinutes().toString().padStart(2, "0");
-  const s = d.getSeconds().toString().padStart(2, "0");
-  const ampm = d.getHours() < 12 ? "AM" : "PM";
-  return `${h}:${m}:${s} ${ampm}`;
-}
 
 export function LiveStats({ state }: LiveStatsProps) {
   return (
@@ -76,7 +69,7 @@ export function LiveStats({ state }: LiveStatsProps) {
             fontVariantNumeric: "tabular-nums",
           }}
         >
-          {formatTime(state.lastPressedAt)}
+          {formatPressTime(state.lastPressedAt)}
         </div>
       </div>
     </div>
